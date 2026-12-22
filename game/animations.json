@@ -1,0 +1,2483 @@
+{
+  "_comment": "Файл собирается скриптом tools/build_manifest.py по кадрам на диске — не правьте его руками. Направление появляется здесь, только если кадры есть; чего нет, то игра заменяет видом спереди. Пути относительно game/. Раздел vehicles — техника из vehicles/: у неё кадр на направление, без циклов. Раздел actions — действия, собранные ригом: лист кадров, якоря по кадрам (за ними едут эффекты) и события с номерами кадров.",
+  "default": "cabj",
+  "characters": {
+    "cabj": {
+      "idle": {
+        "down": "../characters/cabj/sprites/cabj_idle_down_96.png",
+        "up": "../characters/cabj/sprites/walk/walk_up_1.png",
+        "side": "../characters/cabj/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/cabj/sprites/walk/walk_down_0.png",
+          "../characters/cabj/sprites/walk/walk_down_1.png",
+          "../characters/cabj/sprites/walk/walk_down_2.png",
+          "../characters/cabj/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/cabj/sprites/walk/walk_up_0.png",
+          "../characters/cabj/sprites/walk/walk_up_1.png",
+          "../characters/cabj/sprites/walk/walk_up_2.png",
+          "../characters/cabj/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/cabj/sprites/walk/walk_side_0.png",
+          "../characters/cabj/sprites/walk/walk_side_1.png",
+          "../characters/cabj/sprites/walk/walk_side_2.png",
+          "../characters/cabj/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "pullup": {
+          "sheet": "../characters/cabj/sprites/actions/pullup_sheet.png",
+          "frames": 12,
+          "width": 61,
+          "height": 125,
+          "fps": 12
+        },
+        "pullup_back": {
+          "sheet": "../characters/cabj/sprites/actions/pullup_back_sheet.png",
+          "frames": 12,
+          "width": 60,
+          "height": 125,
+          "fps": 12
+        },
+        "smoke_cast": {
+          "sheet": "../characters/cabj/sprites/actions/smoke_cast_sheet.png",
+          "frames": 12,
+          "width": 55,
+          "height": 108,
+          "fps": 14,
+          "anchors": {
+            "cigarette": [
+              [
+                14.0,
+                67.0
+              ],
+              [
+                26.8,
+                57.8
+              ],
+              [
+                27.4,
+                45.2
+              ],
+              [
+                25.8,
+                40.9
+              ],
+              [
+                25.8,
+                40.9
+              ],
+              [
+                27.6,
+                47.8
+              ],
+              [
+                19.8,
+                64.5
+              ],
+              [
+                19.8,
+                64.5
+              ],
+              [
+                19.8,
+                64.5
+              ],
+              [
+                16.6,
+                66.6
+              ],
+              [
+                14.6,
+                67.0
+              ],
+              [
+                14.0,
+                67.0
+              ]
+            ],
+            "mouth": [
+              [
+                31.0,
+                25.0
+              ],
+              [
+                30.9,
+                25.5
+              ],
+              [
+                30.9,
+                25.8
+              ],
+              [
+                30.8,
+                26.0
+              ],
+              [
+                30.8,
+                26.0
+              ],
+              [
+                30.9,
+                25.0
+              ],
+              [
+                31.3,
+                22.1
+              ],
+              [
+                31.3,
+                22.1
+              ],
+              [
+                31.3,
+                22.1
+              ],
+              [
+                31.1,
+                23.7
+              ],
+              [
+                31.0,
+                24.7
+              ],
+              [
+                31.0,
+                25.0
+              ]
+            ],
+            "ground": [
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 3,
+              "type": "ember",
+              "anchor": "cigarette"
+            },
+            {
+              "frame": 6,
+              "type": "puff",
+              "anchor": "mouth",
+              "count": 9
+            }
+          ],
+          "once": true,
+          "label": "затяжка",
+          "triggerFrame": 6
+        },
+        "smoke_sit": {
+          "sheet": "../characters/cabj/sprites/actions/smoke_sit_sheet.png",
+          "frames": 24,
+          "width": 77,
+          "height": 82,
+          "fps": 12,
+          "anchors": {
+            "cigarette": [
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                33.7,
+                47.5
+              ],
+              [
+                36.1,
+                43.9
+              ],
+              [
+                36.7,
+                42.5
+              ],
+              [
+                37.1,
+                41.4
+              ],
+              [
+                37.4,
+                40.2
+              ],
+              [
+                37.4,
+                40.2
+              ],
+              [
+                37.4,
+                40.2
+              ],
+              [
+                37.4,
+                40.2
+              ],
+              [
+                36.9,
+                41.8
+              ],
+              [
+                34.5,
+                46.4
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ],
+              [
+                28.0,
+                52.0
+              ]
+            ],
+            "mouth": [
+              [
+                40.0,
+                24.0
+              ],
+              [
+                40.0,
+                24.0
+              ],
+              [
+                40.0,
+                24.0
+              ],
+              [
+                40.0,
+                24.0
+              ],
+              [
+                40.0,
+                24.5
+              ],
+              [
+                40.0,
+                25.0
+              ],
+              [
+                39.4,
+                25.6
+              ],
+              [
+                39.1,
+                25.9
+              ],
+              [
+                38.9,
+                26.0
+              ],
+              [
+                38.4,
+                26.5
+              ],
+              [
+                37.9,
+                27.0
+              ],
+              [
+                37.9,
+                27.0
+              ],
+              [
+                37.9,
+                27.0
+              ],
+              [
+                37.9,
+                27.0
+              ],
+              [
+                38.2,
+                26.7
+              ],
+              [
+                38.9,
+                25.7
+              ],
+              [
+                40.0,
+                24.0
+              ],
+              [
+                40.0,
+                23.5
+              ],
+              [
+                40.0,
+                23.0
+              ],
+              [
+                40.0,
+                23.0
+              ],
+              [
+                40.0,
+                23.0
+              ],
+              [
+                40.0,
+                23.0
+              ],
+              [
+                40.0,
+                23.5
+              ],
+              [
+                40.0,
+                24.0
+              ]
+            ],
+            "ground": [
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ],
+              [
+                38.0,
+                79.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 8,
+              "type": "ember"
+            },
+            {
+              "frame": 18,
+              "type": "puff",
+              "anchor": "mouth",
+              "count": 5
+            }
+          ],
+          "idle": true
+        }
+      }
+    },
+    "cabj_k": {
+      "idle": {
+        "down": "../characters/cabj_k/sprites/cabj_k_idle_down_96.png",
+        "up": "../characters/cabj_k/sprites/walk/walk_up_1.png",
+        "side": "../characters/cabj_k/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/cabj_k/sprites/walk/walk_down_0.png",
+          "../characters/cabj_k/sprites/walk/walk_down_1.png",
+          "../characters/cabj_k/sprites/walk/walk_down_2.png",
+          "../characters/cabj_k/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/cabj_k/sprites/walk/walk_up_0.png",
+          "../characters/cabj_k/sprites/walk/walk_up_1.png",
+          "../characters/cabj_k/sprites/walk/walk_up_2.png",
+          "../characters/cabj_k/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/cabj_k/sprites/walk/walk_side_0.png",
+          "../characters/cabj_k/sprites/walk/walk_side_1.png",
+          "../characters/cabj_k/sprites/walk/walk_side_2.png",
+          "../characters/cabj_k/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "pullup_back": {
+          "sheet": "../characters/cabj_k/sprites/actions/pullup_back_sheet.png",
+          "frames": 12,
+          "width": 60,
+          "height": 125,
+          "fps": 12
+        }
+      }
+    },
+    "ded": {
+      "idle": {
+        "down": "../characters/ded/sprites/ded_idle_down_96.png",
+        "up": "../characters/ded/sprites/walk/walk_up_1.png",
+        "side": "../characters/ded/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/ded/sprites/walk/walk_down_0.png",
+          "../characters/ded/sprites/walk/walk_down_1.png",
+          "../characters/ded/sprites/walk/walk_down_2.png",
+          "../characters/ded/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/ded/sprites/walk/walk_up_0.png",
+          "../characters/ded/sprites/walk/walk_up_1.png",
+          "../characters/ded/sprites/walk/walk_up_2.png",
+          "../characters/ded/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/ded/sprites/walk/walk_side_0.png",
+          "../characters/ded/sprites/walk/walk_side_1.png",
+          "../characters/ded/sprites/walk/walk_side_2.png",
+          "../characters/ded/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "dynamite_throw": {
+          "sheet": "../characters/ded/sprites/actions/dynamite_throw_sheet.png",
+          "frames": 12,
+          "width": 65,
+          "height": 110,
+          "fps": 14,
+          "anchors": {
+            "fuse": [
+              [
+                44.0,
+                60.0
+              ],
+              [
+                64.1,
+                42.8
+              ],
+              [
+                64.2,
+                26.7
+              ],
+              [
+                61.9,
+                21.8
+              ],
+              [
+                61.9,
+                21.8
+              ],
+              [
+                65.3,
+                38.4
+              ],
+              [
+                25.0,
+                56.4
+              ],
+              [
+                25.0,
+                56.4
+              ],
+              [
+                29.7,
+                59.1
+              ],
+              [
+                35.1,
+                60.5
+              ],
+              [
+                41.8,
+                60.4
+              ],
+              [
+                44.0,
+                60.0
+              ]
+            ],
+            "ground": [
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ],
+              [
+                28.0,
+                107.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 2,
+              "type": "spark",
+              "anchor": "fuse"
+            },
+            {
+              "frame": 4,
+              "type": "spark",
+              "anchor": "fuse"
+            }
+          ],
+          "once": true,
+          "label": "шашка",
+          "triggerFrame": 6
+        },
+        "flask_sip": {
+          "sheet": "../characters/ded/sprites/actions/flask_sip_sheet.png",
+          "frames": 25,
+          "width": 59,
+          "height": 108,
+          "fps": 12,
+          "anchors": {
+            "bottle": [
+              [
+                19.0,
+                74.0
+              ],
+              [
+                19.0,
+                74.0
+              ],
+              [
+                19.0,
+                74.0
+              ],
+              [
+                31.0,
+                66.1
+              ],
+              [
+                35.0,
+                54.6
+              ],
+              [
+                34.7,
+                46.6
+              ],
+              [
+                34.1,
+                43.9
+              ],
+              [
+                32.6,
+                37.1
+              ],
+              [
+                29.7,
+                30.8
+              ],
+              [
+                29.7,
+                30.8
+              ],
+              [
+                29.7,
+                30.8
+              ],
+              [
+                29.7,
+                30.8
+              ],
+              [
+                29.7,
+                30.8
+              ],
+              [
+                31.8,
+                34.9
+              ],
+              [
+                33.3,
+                39.3
+              ],
+              [
+                34.1,
+                43.9
+              ],
+              [
+                34.9,
+                50.9
+              ],
+              [
+                34.2,
+                57.7
+              ],
+              [
+                32.0,
+                63.8
+              ],
+              [
+                32.0,
+                63.8
+              ],
+              [
+                32.0,
+                63.8
+              ],
+              [
+                31.5,
+                64.8
+              ],
+              [
+                29.6,
+                67.8
+              ],
+              [
+                25.6,
+                71.5
+              ],
+              [
+                19.0,
+                74.0
+              ]
+            ],
+            "mouth": [
+              [
+                32.0,
+                25.0
+              ],
+              [
+                32.0,
+                25.0
+              ],
+              [
+                32.0,
+                25.0
+              ],
+              [
+                31.9,
+                25.0
+              ],
+              [
+                31.9,
+                25.0
+              ],
+              [
+                31.9,
+                25.0
+              ],
+              [
+                31.8,
+                25.0
+              ],
+              [
+                31.7,
+                24.0
+              ],
+              [
+                31.5,
+                23.0
+              ],
+              [
+                31.5,
+                23.0
+              ],
+              [
+                31.5,
+                23.0
+              ],
+              [
+                31.5,
+                23.0
+              ],
+              [
+                31.5,
+                23.0
+              ],
+              [
+                31.6,
+                23.7
+              ],
+              [
+                31.7,
+                24.3
+              ],
+              [
+                31.8,
+                25.0
+              ],
+              [
+                32.0,
+                25.3
+              ],
+              [
+                32.1,
+                25.7
+              ],
+              [
+                32.2,
+                26.0
+              ],
+              [
+                32.2,
+                26.0
+              ],
+              [
+                32.2,
+                26.0
+              ],
+              [
+                32.2,
+                25.9
+              ],
+              [
+                32.2,
+                25.8
+              ],
+              [
+                32.1,
+                25.4
+              ],
+              [
+                32.0,
+                25.0
+              ]
+            ],
+            "ground": [
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ],
+              [
+                32.0,
+                105.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 10,
+              "type": "glint",
+              "anchor": "bottle",
+              "color": "0xffdfa0"
+            }
+          ],
+          "idle": true,
+          "label": "глоток"
+        }
+      }
+    },
+    "gosha": {
+      "idle": {
+        "down": "../characters/gosha/sprites/gosha_idle_down_96.png",
+        "up": "../characters/gosha/sprites/walk/walk_up_1.png",
+        "side": "../characters/gosha/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/gosha/sprites/walk/walk_down_0.png",
+          "../characters/gosha/sprites/walk/walk_down_1.png",
+          "../characters/gosha/sprites/walk/walk_down_2.png",
+          "../characters/gosha/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/gosha/sprites/walk/walk_up_0.png",
+          "../characters/gosha/sprites/walk/walk_up_1.png",
+          "../characters/gosha/sprites/walk/walk_up_2.png",
+          "../characters/gosha/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/gosha/sprites/walk/walk_side_0.png",
+          "../characters/gosha/sprites/walk/walk_side_1.png",
+          "../characters/gosha/sprites/walk/walk_side_2.png",
+          "../characters/gosha/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "backpack_dig": {
+          "sheet": "../characters/gosha/sprites/actions/backpack_dig_sheet.png",
+          "frames": 22,
+          "width": 70,
+          "height": 101,
+          "fps": 12,
+          "anchors": {
+            "bag": [
+              [
+                23.0,
+                57.0
+              ],
+              [
+                23.0,
+                57.0
+              ],
+              [
+                23.0,
+                57.0
+              ],
+              [
+                23.0,
+                57.6
+              ],
+              [
+                23.0,
+                57.9
+              ],
+              [
+                23.0,
+                58.0
+              ],
+              [
+                23.0,
+                58.5
+              ],
+              [
+                23.0,
+                59.0
+              ],
+              [
+                23.0,
+                58.5
+              ],
+              [
+                23.0,
+                58.0
+              ],
+              [
+                23.0,
+                58.5
+              ],
+              [
+                23.0,
+                59.0
+              ],
+              [
+                23.0,
+                59.0
+              ],
+              [
+                23.0,
+                59.0
+              ],
+              [
+                23.0,
+                58.5
+              ],
+              [
+                23.0,
+                58.0
+              ],
+              [
+                23.0,
+                58.0
+              ],
+              [
+                23.0,
+                58.0
+              ],
+              [
+                23.0,
+                57.9
+              ],
+              [
+                23.0,
+                57.8
+              ],
+              [
+                23.0,
+                57.4
+              ],
+              [
+                23.0,
+                57.0
+              ]
+            ],
+            "ground": [
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ],
+              [
+                35.0,
+                98.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 14,
+              "type": "glint",
+              "anchor": "bag",
+              "color": "0xffe69c"
+            }
+          ],
+          "idle": true,
+          "label": "сумка"
+        }
+      }
+    },
+    "gumus": {
+      "idle": {
+        "down": "../characters/gumus/sprites/gumus_idle_down_96.png",
+        "up": "../characters/gumus/sprites/walk/walk_up_1.png",
+        "side": "../characters/gumus/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/gumus/sprites/walk/walk_down_0.png",
+          "../characters/gumus/sprites/walk/walk_down_1.png",
+          "../characters/gumus/sprites/walk/walk_down_2.png",
+          "../characters/gumus/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/gumus/sprites/walk/walk_up_0.png",
+          "../characters/gumus/sprites/walk/walk_up_1.png",
+          "../characters/gumus/sprites/walk/walk_up_2.png",
+          "../characters/gumus/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/gumus/sprites/walk/walk_side_0.png",
+          "../characters/gumus/sprites/walk/walk_side_1.png",
+          "../characters/gumus/sprites/walk/walk_side_2.png",
+          "../characters/gumus/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "smarcha_spit": {
+          "sheet": "../characters/gumus/sprites/actions/smarcha_spit_sheet.png",
+          "frames": 11,
+          "width": 58,
+          "height": 106,
+          "fps": 14,
+          "anchors": {
+            "mouth": [
+              [
+                27.0,
+                24.0
+              ],
+              [
+                27.0,
+                20.2
+              ],
+              [
+                27.0,
+                19.0
+              ],
+              [
+                27.0,
+                19.0
+              ],
+              [
+                27.0,
+                22.2
+              ],
+              [
+                27.0,
+                32.0
+              ],
+              [
+                27.0,
+                32.0
+              ],
+              [
+                27.0,
+                29.5
+              ],
+              [
+                27.0,
+                27.0
+              ],
+              [
+                27.0,
+                24.8
+              ],
+              [
+                27.0,
+                24.0
+              ]
+            ],
+            "ground": [
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ],
+              [
+                28.0,
+                103.0
+              ]
+            ]
+          },
+          "once": true,
+          "label": "смарча",
+          "triggerFrame": 5
+        },
+        "think_deep": {
+          "sheet": "../characters/gumus/sprites/actions/think_deep_sheet.png",
+          "frames": 28,
+          "width": 58,
+          "height": 108,
+          "fps": 12,
+          "anchors": {
+            "thought": [
+              [
+                33.0,
+                11.0
+              ],
+              [
+                33.0,
+                11.0
+              ],
+              [
+                33.0,
+                11.0
+              ],
+              [
+                32.4,
+                11.8
+              ],
+              [
+                32.1,
+                12.4
+              ],
+              [
+                31.8,
+                12.7
+              ],
+              [
+                31.7,
+                12.8
+              ],
+              [
+                30.9,
+                13.1
+              ],
+              [
+                30.0,
+                13.4
+              ],
+              [
+                29.1,
+                13.8
+              ],
+              [
+                29.1,
+                13.8
+              ],
+              [
+                29.1,
+                13.8
+              ],
+              [
+                29.1,
+                13.8
+              ],
+              [
+                29.9,
+                13.8
+              ],
+              [
+                31.6,
+                13.9
+              ],
+              [
+                33.7,
+                14.1
+              ],
+              [
+                35.5,
+                14.4
+              ],
+              [
+                36.2,
+                14.5
+              ],
+              [
+                36.2,
+                14.5
+              ],
+              [
+                36.2,
+                14.5
+              ],
+              [
+                36.2,
+                14.5
+              ],
+              [
+                34.7,
+                13.9
+              ],
+              [
+                33.2,
+                13.3
+              ],
+              [
+                31.7,
+                12.8
+              ],
+              [
+                31.8,
+                12.7
+              ],
+              [
+                32.1,
+                12.4
+              ],
+              [
+                32.4,
+                11.8
+              ],
+              [
+                33.0,
+                11.0
+              ]
+            ],
+            "mouth": [
+              [
+                29.0,
+                26.0
+              ],
+              [
+                29.0,
+                26.0
+              ],
+              [
+                29.0,
+                26.0
+              ],
+              [
+                28.9,
+                26.9
+              ],
+              [
+                28.8,
+                27.6
+              ],
+              [
+                28.8,
+                27.9
+              ],
+              [
+                28.8,
+                28.1
+              ],
+              [
+                28.4,
+                28.4
+              ],
+              [
+                28.0,
+                28.8
+              ],
+              [
+                27.5,
+                29.2
+              ],
+              [
+                27.5,
+                29.2
+              ],
+              [
+                27.5,
+                29.2
+              ],
+              [
+                27.5,
+                29.2
+              ],
+              [
+                27.8,
+                29.2
+              ],
+              [
+                28.5,
+                29.1
+              ],
+              [
+                29.4,
+                29.0
+              ],
+              [
+                30.1,
+                28.9
+              ],
+              [
+                30.4,
+                28.9
+              ],
+              [
+                30.4,
+                28.9
+              ],
+              [
+                30.4,
+                28.9
+              ],
+              [
+                30.4,
+                28.9
+              ],
+              [
+                29.8,
+                28.6
+              ],
+              [
+                29.3,
+                28.3
+              ],
+              [
+                28.8,
+                28.1
+              ],
+              [
+                28.8,
+                27.9
+              ],
+              [
+                28.8,
+                27.6
+              ],
+              [
+                28.9,
+                26.9
+              ],
+              [
+                29.0,
+                26.0
+              ]
+            ],
+            "ground": [
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ],
+              [
+                30.0,
+                105.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 8,
+              "type": "thought",
+              "anchor": "thought"
+            },
+            {
+              "frame": 18,
+              "type": "thought",
+              "anchor": "thought"
+            }
+          ],
+          "idle": true,
+          "label": "думать"
+        }
+      }
+    },
+    "ildus": {
+      "idle": {
+        "down": "../characters/ildus/sprites/ildus_idle_down_96.png"
+      },
+      "walk": {},
+      "actions": {
+        "lie_drunk": {
+          "sheet": "../characters/ildus/sprites/actions/lie_drunk_sheet.png",
+          "frames": 1,
+          "width": 106,
+          "height": 48,
+          "fps": 1,
+          "anchors": {
+            "ground": [
+              [
+                52,
+                33
+              ]
+            ]
+          }
+        },
+        "stand": {
+          "sheet": "../characters/ildus/sprites/actions/stand_sheet.png",
+          "frames": 1,
+          "width": 38,
+          "height": 96,
+          "fps": 1
+        }
+      }
+    },
+    "listr": {
+      "idle": {
+        "down": "../characters/listr/sprites/listr_idle_down_96.png",
+        "up": "../characters/listr/sprites/walk/walk_up_1.png",
+        "side": "../characters/listr/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/listr/sprites/walk/walk_down_0.png",
+          "../characters/listr/sprites/walk/walk_down_1.png",
+          "../characters/listr/sprites/walk/walk_down_2.png",
+          "../characters/listr/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/listr/sprites/walk/walk_up_0.png",
+          "../characters/listr/sprites/walk/walk_up_1.png",
+          "../characters/listr/sprites/walk/walk_up_2.png",
+          "../characters/listr/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/listr/sprites/walk/walk_side_0.png",
+          "../characters/listr/sprites/walk/walk_side_1.png",
+          "../characters/listr/sprites/walk/walk_side_2.png",
+          "../characters/listr/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "keys_twirl": {
+          "sheet": "../characters/listr/sprites/actions/keys_twirl_sheet.png",
+          "frames": 26,
+          "width": 53,
+          "height": 103,
+          "fps": 12,
+          "anchors": {
+            "keys": [
+              [
+                17.0,
+                70.0
+              ],
+              [
+                17.0,
+                70.0
+              ],
+              [
+                17.0,
+                70.0
+              ],
+              [
+                25.1,
+                65.8
+              ],
+              [
+                28.4,
+                59.4
+              ],
+              [
+                29.0,
+                56.8
+              ],
+              [
+                29.7,
+                53.3
+              ],
+              [
+                29.9,
+                49.6
+              ],
+              [
+                29.9,
+                49.6
+              ],
+              [
+                29.2,
+                56.4
+              ],
+              [
+                27.0,
+                62.3
+              ],
+              [
+                29.2,
+                56.4
+              ],
+              [
+                29.9,
+                49.6
+              ],
+              [
+                29.9,
+                49.6
+              ],
+              [
+                29.2,
+                56.4
+              ],
+              [
+                27.0,
+                62.3
+              ],
+              [
+                26.4,
+                63.4
+              ],
+              [
+                25.8,
+                64.4
+              ],
+              [
+                25.1,
+                65.3
+              ],
+              [
+                25.1,
+                65.3
+              ],
+              [
+                25.1,
+                65.3
+              ],
+              [
+                25.1,
+                65.3
+              ],
+              [
+                24.6,
+                65.8
+              ],
+              [
+                23.2,
+                67.2
+              ],
+              [
+                20.7,
+                68.9
+              ],
+              [
+                17.0,
+                70.0
+              ]
+            ],
+            "mouth": [
+              [
+                29.0,
+                24.0
+              ],
+              [
+                29.0,
+                24.0
+              ],
+              [
+                29.0,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.8,
+                24.0
+              ],
+              [
+                28.8,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.8,
+                24.0
+              ],
+              [
+                28.8,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                28.9,
+                24.0
+              ],
+              [
+                29.1,
+                23.0
+              ],
+              [
+                29.2,
+                22.0
+              ],
+              [
+                29.3,
+                21.0
+              ],
+              [
+                29.3,
+                21.0
+              ],
+              [
+                29.3,
+                21.0
+              ],
+              [
+                29.3,
+                21.0
+              ],
+              [
+                29.3,
+                21.2
+              ],
+              [
+                29.2,
+                21.8
+              ],
+              [
+                29.1,
+                22.7
+              ],
+              [
+                29.0,
+                24.0
+              ]
+            ],
+            "ground": [
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ],
+              [
+                29.0,
+                100.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 7,
+              "type": "glint",
+              "anchor": "keys",
+              "color": "0xd8ecff"
+            },
+            {
+              "frame": 13,
+              "type": "glint",
+              "anchor": "keys",
+              "color": "0xd8ecff"
+            },
+            {
+              "frame": 19,
+              "type": "yawn",
+              "anchor": "mouth"
+            }
+          ],
+          "idle": true,
+          "label": "ключи"
+        }
+      }
+    },
+    "repkine": {
+      "idle": {
+        "down": "../characters/repkine/sprites/repkine_idle_down_96.png",
+        "up": "../characters/repkine/sprites/walk/walk_up_1.png",
+        "side": "../characters/repkine/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/repkine/sprites/walk/walk_down_0.png",
+          "../characters/repkine/sprites/walk/walk_down_1.png",
+          "../characters/repkine/sprites/walk/walk_down_2.png",
+          "../characters/repkine/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/repkine/sprites/walk/walk_up_0.png",
+          "../characters/repkine/sprites/walk/walk_up_1.png",
+          "../characters/repkine/sprites/walk/walk_up_2.png",
+          "../characters/repkine/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/repkine/sprites/walk/walk_side_0.png",
+          "../characters/repkine/sprites/walk/walk_side_1.png",
+          "../characters/repkine/sprites/walk/walk_side_2.png",
+          "../characters/repkine/sprites/walk/walk_side_3.png"
+        ]
+      },
+      "actions": {
+        "glasses_think": {
+          "sheet": "../characters/repkine/sprites/actions/glasses_think_sheet.png",
+          "frames": 26,
+          "width": 57,
+          "height": 106,
+          "fps": 12,
+          "anchors": {
+            "glasses": [
+              [
+                31.0,
+                19.0
+              ],
+              [
+                31.0,
+                19.0
+              ],
+              [
+                31.0,
+                19.0
+              ],
+              [
+                31.0,
+                20.0
+              ],
+              [
+                31.0,
+                21.0
+              ],
+              [
+                30.8,
+                20.6
+              ],
+              [
+                30.6,
+                20.3
+              ],
+              [
+                30.6,
+                20.1
+              ],
+              [
+                30.5,
+                20.0
+              ],
+              [
+                30.4,
+                20.5
+              ],
+              [
+                30.2,
+                21.0
+              ],
+              [
+                30.2,
+                21.0
+              ],
+              [
+                30.2,
+                21.0
+              ],
+              [
+                30.2,
+                21.0
+              ],
+              [
+                30.8,
+                21.0
+              ],
+              [
+                31.5,
+                21.0
+              ],
+              [
+                31.5,
+                21.0
+              ],
+              [
+                31.5,
+                21.0
+              ],
+              [
+                31.0,
+                20.5
+              ],
+              [
+                30.5,
+                20.0
+              ],
+              [
+                30.6,
+                19.9
+              ],
+              [
+                30.6,
+                19.8
+              ],
+              [
+                30.8,
+                19.4
+              ],
+              [
+                31.0,
+                19.0
+              ],
+              [
+                31.0,
+                19.0
+              ],
+              [
+                31.0,
+                19.0
+              ]
+            ],
+            "ground": [
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ],
+              [
+                31.0,
+                103.0
+              ]
+            ]
+          },
+          "events": [
+            {
+              "frame": 11,
+              "type": "glint",
+              "anchor": "glasses",
+              "color": "0xfff4bd"
+            }
+          ],
+          "idle": true,
+          "label": "очки"
+        }
+      }
+    },
+    "repkine_k": {
+      "idle": {
+        "down": "../characters/repkine_k/sprites/repkine_k_idle_down_96.png",
+        "up": "../characters/repkine_k/sprites/walk/walk_up_1.png",
+        "side": "../characters/repkine_k/sprites/walk/walk_side_1.png"
+      },
+      "walk": {
+        "down": [
+          "../characters/repkine_k/sprites/walk/walk_down_0.png",
+          "../characters/repkine_k/sprites/walk/walk_down_1.png",
+          "../characters/repkine_k/sprites/walk/walk_down_2.png",
+          "../characters/repkine_k/sprites/walk/walk_down_3.png"
+        ],
+        "up": [
+          "../characters/repkine_k/sprites/walk/walk_up_0.png",
+          "../characters/repkine_k/sprites/walk/walk_up_1.png",
+          "../characters/repkine_k/sprites/walk/walk_up_2.png",
+          "../characters/repkine_k/sprites/walk/walk_up_3.png"
+        ],
+        "side": [
+          "../characters/repkine_k/sprites/walk/walk_side_0.png",
+          "../characters/repkine_k/sprites/walk/walk_side_1.png",
+          "../characters/repkine_k/sprites/walk/walk_side_2.png",
+          "../characters/repkine_k/sprites/walk/walk_side_3.png"
+        ]
+      }
+    }
+  },
+  "vehicles": {
+    "chetyrka": {
+      "views": {
+        "down": "../vehicles/chetyrka/sprites/chetyrka_down.png",
+        "up": "../vehicles/chetyrka/sprites/chetyrka_up.png",
+        "side": "../vehicles/chetyrka/sprites/chetyrka_side.png"
+      }
+    }
+  }
+}

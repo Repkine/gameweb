@@ -1,0 +1,372 @@
+{
+  "type": "playable",
+  "id": "lake_camp",
+  "title": "Ночной берег озера",
+  "map": "../levels/listr/scenes/scene3/map.png",
+  "collision": "../levels/listr/scenes/scene3/collision.json",
+  "spawn": {
+    "x": 220,
+    "y": 540
+  },
+  "spawns": {
+    "from_yard": {
+      "x": 140,
+      "y": 565
+    },
+    "from_forest": {
+      "x": 185,
+      "y": 405
+    }
+  },
+  "playerHeight": 112,
+  "props": [
+    {
+      "image": "../vehicles/chetyrka/sprites/chetyrka_side.png",
+      "x": 345,
+      "y": 595,
+      "height": 88
+    },
+    {
+      "image": "../levels/listr/scenes/scene3/layers/campfire_lit.png",
+      "x": 525,
+      "y": 478,
+      "height": 86,
+      "shadow": 0,
+      "anim": "fire",
+      "if": {
+        "flags": [
+          "костёр_горит"
+        ]
+      }
+    },
+    {
+      "image": "../levels/listr/scenes/scene3/layers/floating_nails_water.png",
+      "x": 965,
+      "y": 442,
+      "height": 44,
+      "shadow": 0,
+      "anim": "bob"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Листр спит в Четырке",
+      "zone": {
+        "type": "rect",
+        "x": 215,
+        "y": 525,
+        "w": 260,
+        "h": 110
+      },
+      "hint": "F — постучать в окно Четырки",
+      "if": {
+        "notFlags": [
+          "листр_проснулся"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/listr/dialogs/listr_wake.json",
+        "skin": "screen"
+      }
+    },
+    {
+      "name": "уехать на Четырке в город",
+      "zone": {
+        "type": "rect",
+        "x": 215,
+        "y": 525,
+        "w": 260,
+        "h": 110
+      },
+      "hint": "F — сесть в Четырку и рвануть в город (или сначала побегай за Листра!)",
+      "if": {
+        "flags": [
+          "листр_проснулся"
+        ]
+      },
+      "action": {
+        "type": "exit",
+        "to": "night_highway"
+      }
+    },
+    {
+      "name": "заварить Доширак на костре",
+      "zone": {
+        "type": "rect",
+        "x": 455,
+        "y": 415,
+        "w": 145,
+        "h": 100
+      },
+      "hint": "F — навалить берёзы и заварить Доширак",
+      "if": {
+        "items": [
+          "берёзовые_дрова"
+        ],
+        "notItems": [
+          "горячий_доширак"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "костёр_горит"
+              ],
+              "items": {
+                "remove": [
+                  "берёзовые_дрова"
+                ],
+                "add": [
+                  "горячий_доширак"
+                ]
+              }
+            }
+          },
+          {
+            "type": "flash",
+            "text": "Костёр вспыхнул! Получен горячий Доширак!"
+          },
+          {
+            "type": "bubble",
+            "character": "listr",
+            "text": "Из закрытой Четырки глухо: «Вилку взяли?»"
+          }
+        ]
+      }
+    },
+    {
+      "name": "костёр без дров",
+      "zone": {
+        "type": "rect",
+        "x": 455,
+        "y": 415,
+        "w": 145,
+        "h": 100
+      },
+      "hint": "F — осмотреть костровище",
+      "if": {
+        "notItems": [
+          "берёзовые_дрова",
+          "горячий_доширак"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "text": "Углей нету, блядь! Надо где-то сухих поленьев набрать."
+      }
+    },
+    {
+      "name": "костёр уже горит",
+      "zone": {
+        "type": "rect",
+        "x": 455,
+        "y": 415,
+        "w": 145,
+        "h": 100
+      },
+      "hint": "F — погреться у костра",
+      "if": {
+        "flags": [
+          "костёр_горит"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "gumus",
+        "text": "Тепло… Горячий Доширак уже готов — неси Листру в Четырку!"
+      }
+    },
+    {
+      "name": "водоплавающие гвозди у пирса",
+      "zone": {
+        "type": "rect",
+        "x": 790,
+        "y": 410,
+        "w": 220,
+        "h": 115
+      },
+      "hint": "F — посмотреть на воду у пирса",
+      "if": {
+        "notFlags": [
+          "гвоздь_пойман"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/listr/dialogs/pier_nails.json",
+        "skin": "screen"
+      }
+    },
+    {
+      "name": "пирс после поимки гвоздя",
+      "zone": {
+        "type": "rect",
+        "x": 790,
+        "y": 410,
+        "w": 220,
+        "h": 115
+      },
+      "hint": "F — посмотреть на воду",
+      "if": {
+        "flags": [
+          "гвоздь_пойман"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/listr/scenes/scene3/layers/cg_floating_nails.png"
+          },
+          {
+            "type": "bubble",
+            "character": "gumus",
+            "text": "Остальные гвозди занырнули в камыши. Доказательство для Листра уже в кармане!"
+          }
+        ]
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "смарча на пирсе",
+      "on": "smarcha",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 395,
+        "w": 265,
+        "h": 150
+      },
+      "if": {
+        "notFlags": [
+          "гвоздь_пойман"
+        ]
+      },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "гвоздь_пойман"
+              ],
+              "items": {
+                "add": [
+                  "водоплавающий_гвоздь"
+                ]
+              }
+            }
+          },
+          {
+            "type": "flash",
+            "text": "Смарча приклеила один водоплавающий гвоздь прямо к пирсу!"
+          },
+          {
+            "type": "bubble",
+            "character": "gumus",
+            "text": "Хрр-тьфу! Работает безотказно."
+          }
+        ]
+      }
+    },
+    {
+      "name": "поехали обратно",
+      "on": "state",
+      "if": {
+        "flags": [
+          "листр_проснулся"
+        ]
+      },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "flash",
+            "text": "Листр проснулся и в команде! Как будешь готов ехать — жми F у Четырки."
+          },
+          {
+            "type": "bubble",
+            "character": "listr",
+            "text": "Всё, проснулся! Заскакивайте за вещами, а как надоест — погнали в город [F]!"
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "тропа в лес за дровами",
+      "zone": {
+        "type": "rect",
+        "x": 55,
+        "y": 325,
+        "w": 175,
+        "h": 75
+      },
+      "to": "lake_forest",
+      "spawn": "from_camp"
+    },
+    {
+      "name": "назад на обочину",
+      "zone": {
+        "type": "rect",
+        "x": 40,
+        "y": 510,
+        "w": 65,
+        "h": 140
+      },
+      "to": "village_yard",
+      "spawn": "from_lake"
+    }
+  ],
+  "light": {
+    "angle": -10,
+    "length": 0.45,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x0c1424",
+      "alpha": 0.22,
+      "multiply": false
+    },
+    "fog": {
+      "y": 330,
+      "height": 240,
+      "color": "0x8aa4cc",
+      "alpha": 0.16,
+      "speed": 8
+    },
+    "glows": [
+      {
+        "x": 790,
+        "y": 260,
+        "w": 560,
+        "h": 260,
+        "color": "0x8fb4e8",
+        "alpha": 0.12
+      },
+      {
+        "x": 525,
+        "y": 470,
+        "w": 280,
+        "h": 200,
+        "color": "0xff9342",
+        "alpha": 0.11
+      }
+    ],
+    "vignette": 0.58,
+    "propTint": "0xb6c2d6"
+  }
+}

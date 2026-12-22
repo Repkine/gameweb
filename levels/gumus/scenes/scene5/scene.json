@@ -1,0 +1,28 @@
+{
+  "type": "boss_arena",
+  "id": "boss_theater",
+  "title": "Финал: Магзи и Чудовище",
+  "map": "../levels/gumus/scenes/scene4/map.png",
+  "collision": "../levels/gumus/scenes/scene4/collision.json",
+  "playerHeight": 132,
+  "layers": {
+    "orb_5g": "../levels/gumus/scenes/scene5/layers/orb_5g.png",
+    "smarcha": "../levels/gumus/scenes/scene5/layers/smarcha_blob.png"
+  },
+  "bosses": {
+    "magzi": {
+      "name": "Магзи",
+      "sprite": "../levels/gumus/scenes/scene5/sprites/magzi_boss.png",
+      "hp": 10
+    },
+    "monster": {
+      "name": "Чудовище",
+      "sprite": "../levels/gumus/scenes/scene5/sprites/monster_boss.png",
+      "hp": 12
+    }
+  },
+  "exit": {
+    "to": "theater",
+    "spawn": "after_boss"
+  }
+}

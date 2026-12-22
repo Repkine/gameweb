@@ -1,0 +1,426 @@
+{
+  "type": "playable",
+  "id": "gumus_room",
+  "title": "Комната Гумуса",
+  "map": "../levels/gumus/scenes/scene3/map.png",
+  "collision": "../levels/gumus/scenes/scene3/collision.json",
+  "spawn": {
+    "x": 135,
+    "y": 420
+  },
+  "spawns": {
+    "from_theater": {
+      "x": 1135,
+      "y": 420,
+      "facing": "left"
+    }
+  },
+  "playerHeight": 132,
+  "actors": [
+    {
+      "character": "gumus",
+      "action": "think_deep",
+      "x": 510,
+      "y": 465,
+      "if": {
+        "notFlags": [
+          "гумус_спасён"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "жёлтый_медведь",
+      "name": "Жёлтый медведь",
+      "sprite": "../levels/gumus/items/yellow_bear.png",
+      "x": 230,
+      "y": 600,
+      "hint": "F — подобрать плюшевого медведя"
+    },
+    {
+      "id": "энергетик_адреналин",
+      "name": "Adrenaline Rush",
+      "sprite": "../levels/gumus/items/adrenaline_rush.png",
+      "x": 785,
+      "y": 468,
+      "keep": true,
+      "carry": true,
+      "if": {
+        "flags": [
+          "знает_про_медведя"
+        ]
+      },
+      "hint": "F — забрать Adrenaline Rush"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "поговорить с Гумусом",
+      "zone": {
+        "type": "rect",
+        "x": 430,
+        "y": 410,
+        "w": 160,
+        "h": 100
+      },
+      "hint": "F — поговорить с Гумусом",
+      "if": {
+        "notFlags": [
+          "гумус_спасён"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/gumus/dialogs/gumus_rescue.json",
+            "skin": "screen"
+          },
+          {
+            "type": "flash",
+            "text": "Гумус в команде! C — переключить, E — давить смарчу. Выход — правая дверь в театр Магзи!"
+          }
+        ]
+      }
+    },
+    {
+      "name": "телик канал 1",
+      "zone": {
+        "type": "rect",
+        "x": 710,
+        "y": 405,
+        "w": 240,
+        "h": 55
+      },
+      "hint": "F — переключить телик (канал 1)",
+      "if": {
+        "counters": {
+          "tv_channel": 0
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "Сократ, Гомер и синий экран «Нет сигнала»… Щёлкну на следующий канал."
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "tv_channel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "телик канал 2",
+      "zone": {
+        "type": "rect",
+        "x": 710,
+        "y": 405,
+        "w": 240,
+        "h": 55
+      },
+      "hint": "F — переключить телик (канал 2)",
+      "if": {
+        "counters": {
+          "tv_channel": 1
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/gumus/scenes/scene3/layers/magzi_dress.png"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "Магзи в чепчике и платье на VHS?! «Рай на кончиках пальцев! Где мой жёлтый медведь?!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "знает_про_медведя"
+              ],
+              "counters": {
+                "tv_channel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "телик канал 3",
+      "zone": {
+        "type": "rect",
+        "x": 710,
+        "y": 405,
+        "w": 240,
+        "h": 55
+      },
+      "hint": "F — переключить телик (канал 3: VHS-архив)",
+      "if": {
+        "counters": {
+          "tv_channel": 2
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/gumus/scenes/scene3/layers/vhs_banya.png"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "Опа, антихайп! Архивная кассета: «Баня горит, Гриш! Окно закрой, еблан!» — и там на фоне наш старый телик светится!"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "tv_channel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "телик канал 4",
+      "zone": {
+        "type": "rect",
+        "x": 710,
+        "y": 405,
+        "w": 240,
+        "h": 55
+      },
+      "hint": "F — переключить телик (канал 4: VHS-архив)",
+      "if": {
+        "counters": {
+          "tv_channel": 3
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/gumus/scenes/scene3/layers/vhs_trunk.png"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "«Саню забыли!! А-а-а!» — Листр на багажнике по полю несёт. И голос из салона: «Поздравьте World of Tanks с десятилетием!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "tv_channel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "телик канал 5",
+      "zone": {
+        "type": "rect",
+        "x": 710,
+        "y": 405,
+        "w": 240,
+        "h": 55
+      },
+      "hint": "F — переключить телик (канал 5: VHS-архив)",
+      "if": {
+        "counters": {
+          "tv_channel": 4
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/gumus/scenes/scene3/layers/vhs_escalator.png"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "«Ты зачем в метро спустился, дурачок?» — «Мы же на лавочке едем, прикинь, лавочки едут!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "tv_channel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "телик канал 6",
+      "zone": {
+        "type": "rect",
+        "x": 710,
+        "y": 405,
+        "w": 240,
+        "h": 55
+      },
+      "hint": "F — переключить телик (канал 6)",
+      "if": {
+        "counters": {
+          "tv_channel": ">=5"
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "bubble",
+            "character": "gumus",
+            "text": "О, на шестом канале у меня разводка процессора на кинескопе выведена. Удобно!"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "tv_channel": "0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "осмотреть книгу на столе",
+      "zone": {
+        "type": "rect",
+        "x": 295,
+        "y": 400,
+        "w": 130,
+        "h": 60
+      },
+      "hint": "F — посмотреть книгу на столе",
+      "action": {
+        "type": "picture",
+        "image": "../levels/gumus/scenes/scene3/layers/dino_book.png"
+      }
+    },
+    {
+      "name": "осмотреть картину на стене",
+      "zone": {
+        "type": "rect",
+        "x": 960,
+        "y": 405,
+        "w": 110,
+        "h": 55
+      },
+      "hint": "F — осмотреть картину",
+      "action": {
+        "type": "picture",
+        "image": "../levels/gumus/scenes/scene3/layers/painting_2.png"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "назад в коридор",
+      "zone": {
+        "type": "rect",
+        "x": 85,
+        "y": 345,
+        "w": 85,
+        "h": 35
+      },
+      "to": "corridor",
+      "spawn": "from_room",
+      "if": {
+        "flags": [
+          "__never__"
+        ]
+      },
+      "blocked": {
+        "bubble": "Назад в этот проклятый коридор? Нет уж, валим через театр Магзи!"
+      }
+    },
+    {
+      "name": "дверь к выходу",
+      "zone": {
+        "type": "rect",
+        "x": 1095,
+        "y": 345,
+        "w": 85,
+        "h": 35
+      },
+      "to": "theater",
+      "spawn": "from_room",
+      "if": {
+        "flags": [
+          "гумус_спасён"
+        ]
+      },
+      "blocked": {
+        "bubble": "Без Гумуса не уходим — он стоит у стола."
+      }
+    }
+  ],
+  "light": {
+    "angle": 12,
+    "length": 0.42,
+    "alpha": 0.3
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x100e14",
+      "alpha": 0.14,
+      "multiply": false
+    },
+    "glows": [
+      {
+        "x": 495,
+        "y": 310,
+        "w": 360,
+        "h": 280,
+        "color": "0xffb05c",
+        "alpha": 0.15
+      },
+      {
+        "x": 830,
+        "y": 270,
+        "w": 340,
+        "h": 260,
+        "color": "0x6ea8ff",
+        "alpha": 0.16
+      }
+    ],
+    "dust": {
+      "x": 380,
+      "y": 190,
+      "w": 520,
+      "h": 260,
+      "color": "0xffe2b5",
+      "alpha": 0.3,
+      "count": 20,
+      "frequency": 360
+    },
+    "vignette": 0.54,
+    "propTint": "0xd6cec8"
+  }
+}

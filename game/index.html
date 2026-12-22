@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Пацаны</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #07060a;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #game {
+      width: 100%;
+      height: 100%;
+    }
+    /* Спрайты и карта — пиксель-арт, никакого сглаживания при масштабировании. */
+    canvas {
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="vendor/phaser.min.js"></script>
+  <!--
+    Движок подключается с меткой времени, а не просто src="main.js". Браузер
+    охотно отдаёт скрипт из кеша, и правка молча не применяется: в игре видно
+    старое поведение при новом файле на диске, и полдня уходит на поиск
+    несуществующей ошибки. Разметка сцен читается с такой же меткой и по той же
+    причине. Игра запускается со статического сервера и грузится за секунды,
+    так что перечитывать файл каждый раз ничего не стоит.
+  -->
+  <script>
+    var _v = Date.now();
+    document.write('<script src="audio.js?v=' + _v + '"><\/script>');
+    document.write('<script src="ui.js?v=' + _v + '"><\/script>');
+    document.write('<script src="touch.js?v=' + _v + '"><\/script>');
+    document.write('<script src="tracker.js?v=' + _v + '"><\/script>');
+    document.write('<script src="main.js?v=' + _v + '"><\/script>');
+  </script>
+</body>
+</html>

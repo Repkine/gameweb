@@ -1,0 +1,58 @@
+{
+  "id": "secret_vhs",
+  "title": "Финал: Дача VHS (2017)",
+  "author": "repkine",
+  "secret": true,
+  "requiresEnergy": 10,
+  "preview": "../levels/secret_vhs/scenes/scene1/layers/menu_cover.png",
+  "characters": ["repkine", "cabj", "gumus", "ded", "listr", "gosha"],
+  "player": {
+    "id": "repkine_g",
+    "name": "Репкайн",
+    "image": "../levels/gumus/characters/sprites/portrait_repkine_g.png",
+    "height": 495,
+    "x": 10,
+    "y": 15
+  },
+  "portraits": {
+    "ded_indy": {
+      "name": "Дед (Саня Кумысыч)",
+      "image": "../levels/ded/characters/sprites/portrait_ded_indy.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "emilia": {
+      "name": "Эмилия",
+      "image": "../levels/ded/characters/sprites/portrait_emilia.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "cabj_p": {
+      "name": "Кабж",
+      "image": "../levels/listr/characters/sprites/portrait_cabj.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "gumus_left": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_g.png",
+      "height": 515,
+      "x": 10,
+      "y": 10,
+      "flip": true
+    },
+    "listr_p": {
+      "name": "Листр",
+      "image": "../levels/listr/characters/sprites/portrait_listr.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    }
+  },
+  "scenes": [
+    "../levels/secret_vhs/scenes/scene1/scene.json"
+  ]
+}

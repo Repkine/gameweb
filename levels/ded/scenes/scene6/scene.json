@@ -1,0 +1,229 @@
+{
+  "type": "playable",
+  "id": "steppe_ridge",
+  "title": "Гребень связи в степи",
+  "map": "../levels/ded/scenes/scene6/map.png",
+  "collision": "../levels/ded/scenes/scene6/collision.json",
+  "spawn": {
+    "x": 220,
+    "y": 540
+  },
+  "playerHeight": 112,
+  "allowVehicle": false,
+  "props": [
+    {
+      "image": "../levels/ded/scenes/scene3/layers/tile_rock.png",
+      "x": 635,
+      "y": 465,
+      "height": 96,
+      "if": {
+        "notFlags": [
+          "завал_расчищен"
+        ]
+      }
+    },
+    {
+      "image": "../levels/ded/scenes/scene3/layers/tile_rock.png",
+      "x": 700,
+      "y": 485,
+      "height": 84,
+      "if": {
+        "notFlags": [
+          "завал_расчищен"
+        ]
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "вступление на гребне",
+      "on": "enter",
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "дед_спасён"
+              ]
+            }
+          },
+          {
+            "type": "bubble",
+            "character": "ded",
+            "text": "Вон на гребне ловит связь! Только тропу завалило — интересно, чем бы эту трещину в породе вскрыть…"
+          }
+        ]
+      }
+    },
+    {
+      "name": "шашка на завал",
+      "on": "blast",
+      "zone": {
+        "type": "rect",
+        "x": 500,
+        "y": 360,
+        "w": 360,
+        "h": 210
+      },
+      "if": {
+        "notFlags": [
+          "завал_расчищен"
+        ]
+      },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "завал_расчищен"
+              ]
+            }
+          },
+          {
+            "type": "flash",
+            "text": "Бабах! Геологическая шашка Сани Кумысыча открыла гребень!"
+          },
+          {
+            "type": "bubble",
+            "character": "ded",
+            "text": "Чисто по трещине пошло! Подходим к туру справа и звоним Эмилии [F]."
+          }
+        ]
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "name": "завал камней",
+      "zone": {
+        "type": "rect",
+        "x": 520,
+        "y": 370,
+        "w": 280,
+        "h": 170
+      },
+      "hint": "F — осмотреть завал",
+      "if": {
+        "notFlags": [
+          "завал_расчищен",
+          "завал_смотрел"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "завал_смотрел"
+              ]
+            }
+          },
+          {
+            "type": "bubble",
+            "character": "cabj",
+            "text": "Камни впритык, руками не раскидаешь. Но в породе идёт свежая трещина…"
+          }
+        ]
+      }
+    },
+    {
+      "name": "завал камней повторно",
+      "zone": {
+        "type": "rect",
+        "x": 520,
+        "y": 370,
+        "w": 280,
+        "h": 170
+      },
+      "hint": "F — осмотреть трещину в завале",
+      "if": {
+        "flags": [
+          "завал_смотрел"
+        ],
+        "notFlags": [
+          "завал_расчищен"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "ded",
+        "text": "В кармане ещё геологическая шашка завалялась — может, я попробую?"
+      }
+    },
+    {
+      "name": "тур со связью",
+      "zone": {
+        "type": "rect",
+        "x": 850,
+        "y": 330,
+        "w": 240,
+        "h": 170
+      },
+      "hint": "F — поймать 1 полоску связи и позвонить Эмилии",
+      "if": {
+        "flags": [
+          "завал_расчищен"
+        ],
+        "notFlags": [
+          "эмилия_звонок"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/ded/dialogs/emilia_call.json",
+            "skin": "screen"
+          },
+          {
+            "type": "exit",
+            "to": ""
+          }
+        ]
+      }
+    }
+  ],
+  "light": {
+    "angle": 24,
+    "length": 0.58,
+    "alpha": 0.35
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x1c1214",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "glows": [
+      {
+        "x": 860,
+        "y": 150,
+        "w": 680,
+        "h": 280,
+        "color": "0xff8c48",
+        "alpha": 0.15
+      }
+    ],
+    "dust": {
+      "x": 0,
+      "y": 160,
+      "w": 1280,
+      "h": 480,
+      "color": "0xe0b284",
+      "alpha": 0.3,
+      "count": 28,
+      "frequency": 250
+    },
+    "vignette": 0.54,
+    "propTint": "0xd8c2b4"
+  }
+}

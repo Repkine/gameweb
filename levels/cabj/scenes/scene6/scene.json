@@ -1,0 +1,84 @@
+{
+  "_comment": "Играбельная сцена: карта 3/4 сверху-сбоку, ходьба с коллизиями. Проходимые зоны — в collision.json рядом. Пути относительно game/.",
+  "type": "playable",
+  "id": "exit",
+  "title": "Выезд из Курьянова",
+  "map": "../levels/cabj/scenes/scene6/map.png",
+  "collision": "../levels/cabj/scenes/scene6/collision.json",
+  "spawn": {
+    "x": 640,
+    "y": 450
+  },
+  "spawns": {
+    "from_shop": {
+      "x": 680,
+      "y": 420,
+      "facing": "down"
+    }
+  },
+  "_exits_comment": "Обратного выхода в район нет намеренно: это финал уровня.",
+  "triggers": [
+    {
+      "name": "финальный разговор",
+      "on": "enter",
+      "once": true,
+      "if": {
+        "flags": [
+          "сиги_куплены"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/cabj/dialogs/final.json"
+          },
+          {
+            "type": "exit",
+            "to": ""
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "выход (отладочный вход)",
+      "zone": {
+        "type": "rect",
+        "x": 40,
+        "y": 640,
+        "w": 1200,
+        "h": 50
+      },
+      "if": {
+        "notFlags": [
+          "сиги_куплены"
+        ]
+      },
+      "to": ""
+    }
+  ],
+  "light": {
+    "angle": 14,
+    "length": 0.48,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x121620",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "vignette": 0.5,
+    "propTint": "0xc8ced8",
+    "fog": {
+      "y": 460,
+      "height": 260,
+      "color": "0x8a95a8",
+      "alpha": 0.12,
+      "speed": 9
+    }
+  }
+}

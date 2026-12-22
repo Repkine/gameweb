@@ -1,0 +1,166 @@
+{
+  "_comment": "Играбельная сцена: карта 3/4 сверху-сбоку, ходьба с коллизиями. Проходимые зоны — в collision.json рядом. Пути относительно game/.",
+  "type": "playable",
+  "id": "crossroad",
+  "title": "Перекрёсток",
+  "map": "../levels/cabj/scenes/scene7/map.png",
+  "collision": "../levels/cabj/scenes/scene7/collision.json",
+  "_spawn_comment": "Появление в середине перекрёстка по прямой ссылке, а при заходе с любой дороги — с правого края (`from_east`).",
+  "spawn": {
+    "x": 640,
+    "y": 350
+  },
+  "spawns": {
+    "from_east": {
+      "x": 1140,
+      "y": 345,
+      "facing": "left"
+    }
+  },
+  "triggers": [
+    {
+      "name": "первая зарубка на столбе",
+      "on": "enter",
+      "once": false,
+      "if": {
+        "counters": {
+          "перекрёсток_влево": 1
+        }
+      },
+      "action": {
+        "type": "bubble",
+        "character": "cabj_k",
+        "text": "Мы уже тут были! Зарубка #1 на столбе."
+      }
+    },
+    {
+      "name": "вторая зарубка на столбе",
+      "on": "enter",
+      "once": false,
+      "if": {
+        "counters": {
+          "перекрёсток_влево": 2
+        }
+      },
+      "action": {
+        "type": "bubble",
+        "character": "cabj_k",
+        "text": "Опять тот же столб! Я на нём только что «Репкайн лох» написал. Ещё раз влево!"
+      }
+    }
+  ],
+  "_exits_comment": "Порядок выходов значим: выход в `ildus_road` (при счётчике >= 2) обязан стоять выше выхода по кругу на той же левой зоне.",
+  "exits": [
+    {
+      "name": "влево — к дому Ильдуса (третий раз подряд)",
+      "zone": {
+        "type": "rect",
+        "x": 20,
+        "y": 302,
+        "w": 60,
+        "h": 84
+      },
+      "to": "ildus_road",
+      "spawn": "from_crossroad",
+      "if": {
+        "counters": {
+          "перекрёсток_влево": ">=2"
+        }
+      },
+      "set": {
+        "counters": {
+          "перекрёсток_влево": "0"
+        }
+      }
+    },
+    {
+      "name": "влево — дальше по перекрёстку",
+      "zone": {
+        "type": "rect",
+        "x": 20,
+        "y": 302,
+        "w": 60,
+        "h": 84
+      },
+      "to": "crossroad",
+      "spawn": "from_east",
+      "set": {
+        "counters": {
+          "перекрёсток_влево": "+1"
+        }
+      }
+    },
+    {
+      "name": "вверх — сброс и перекрёсток",
+      "zone": {
+        "type": "rect",
+        "x": 585,
+        "y": 120,
+        "w": 105,
+        "h": 45
+      },
+      "to": "crossroad",
+      "spawn": "from_east",
+      "set": {
+        "counters": {
+          "перекрёсток_влево": "0"
+        }
+      }
+    },
+    {
+      "name": "вниз — сброс и перекрёсток",
+      "zone": {
+        "type": "rect",
+        "x": 492,
+        "y": 655,
+        "w": 256,
+        "h": 45
+      },
+      "to": "crossroad",
+      "spawn": "from_east",
+      "set": {
+        "counters": {
+          "перекрёсток_влево": "0"
+        }
+      }
+    },
+    {
+      "name": "вправо — назад в Старое Курьяново",
+      "zone": {
+        "type": "rect",
+        "x": 1200,
+        "y": 302,
+        "w": 60,
+        "h": 84
+      },
+      "to": "old",
+      "spawn": "from_crossroad",
+      "set": {
+        "counters": {
+          "перекрёсток_влево": "0"
+        }
+      }
+    }
+  ],
+  "light": {
+    "angle": 14,
+    "length": 0.48,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x121620",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "vignette": 0.5,
+    "propTint": "0xc8ced8",
+    "fog": {
+      "y": 460,
+      "height": 260,
+      "color": "0x8a95a8",
+      "alpha": 0.12,
+      "speed": 9
+    }
+  }
+}

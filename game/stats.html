@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пацаны — Статистика игроков</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b25; --line:#2c3547; --gold:#ffe07a; --text:#eef2f8; --muted:#95a2b8; --ok:#6fd38a; --bad:#ff7d7d; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--bg); color:var(--text); padding:20px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px; border-bottom:2px solid var(--line); padding-bottom:12px; }
+    h1 { margin:0; font-size:20px; color:var(--gold); }
+    a, button { font-family:inherit; }
+    .btn { background:#232b3b; color:var(--text); border:2px solid var(--line); padding:8px 12px; cursor:pointer; text-decoration:none; font-size:13px; }
+    .btn:hover { border-color:var(--gold); }
+    .btn-primary { background:#4a7034; border-color:#180e08; color:#fff; font-weight:bold; }
+    .btn-danger { background:#3a1d24; border-color:#8a3b48; color:#ffb4b4; }
+    .btn-danger:hover { border-color:#ff7d7d; color:#fff; }
+    .gate { max-width:420px; margin:80px auto; background:var(--card); border:2px solid var(--gold); padding:24px; }
+    .gate input, .search { width:100%; background:#0b0e14; color:#fff; border:2px solid var(--line); padding:10px; font-family:inherit; font-size:14px; }
+    .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:18px; }
+    .kpi { background:var(--card); border:2px solid var(--line); padding:14px; }
+    .kpi .val { font-size:24px; color:var(--gold); margin-top:4px; }
+    .panel { background:var(--card); border:2px solid var(--line); padding:16px; margin-bottom:18px; }
+    .panel h2 { margin:0 0 12px; font-size:15px; color:var(--gold); }
+    .funnel-row { display:grid; grid-template-columns:130px 1fr 90px; align-items:center; gap:10px; margin:7px 0; font-size:13px; }
+    .bar-bg { height:12px; background:#0b0e14; border:1px solid var(--line); position:relative; }
+    .bar-start { position:absolute; inset:0 auto 0 0; background:#3d5f8f; }
+    .bar-done { position:absolute; inset:0 auto 0 0; background:#57a86b; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    tr.player-row { cursor:pointer; }
+    tr.player-row:hover { background:#1e2636; }
+    .grid-cans { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:6px; margin-bottom:12px; }
+    .can { border:1px solid var(--line); padding:6px 8px; font-size:12px; color:var(--muted); }
+    .can.on { border-color:var(--ok); color:var(--ok); background:#14251a; }
+    .tl { max-height:360px; overflow-y:auto; font-size:12px; }
+    .tl-item { padding:6px 0; border-bottom:1px dashed #242c3b; display:grid; grid-template-columns:140px 120px 1fr; gap:8px; }
+    .muted { color:var(--muted); }
+    .err { color:var(--bad); font-size:12px; min-height:16px; margin-top:8px; }
+    .hide { display:none !important; }
+  </style>
+</head>
+<body>
+  <div id="gate" class="gate">
+    <h1 style="margin-bottom:10px">🔐 Статистика «Пацаны»</h1>
+    <p class="muted" style="font-size:12px;line-height:1.4">Введи админ-код (<code>ADMIN_KEY</code>), чтобы посмотреть игроков, прогресс и события.</p>
+    <input id="key-input" type="password" placeholder="gw-...">
+    <div id="gate-err" class="err"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button id="login-btn" class="btn btn-primary" style="flex:1">Войти</button>
+      <a class="btn" href="./">В игру</a>
+    </div>
+  </div>
+  <div id="app" class="hide">
+    <header>
+      <h1>📊 Статистика игроков «Пацаны»</h1>
+      <div style="display:flex;gap:8px">
+        <button id="refresh-btn" class="btn">Обновить</button>
+        <a class="btn" href="./">← В игру</a>
+        <button id="logout-btn" class="btn">Выйти</button>
+      </div>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <h2>Воронка по уровням (начали / прошли)</h2>
+      <div id="funnel"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <h2 style="margin:0">Игроки (кликни для деталей)</h2>
+        <input id="search" class="search" style="max-width:260px" placeholder="Поиск по имени...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Игрок</th><th>Пройдено</th><th>Энергоны</th><th>Последняя сцена</th><th>Время</th><th>Смерти</th><th>Сессии</th><th>Был в сети</th></tr>
+          </thead>
+          <tbody id="players-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel hide" id="detail-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        <h2 id="detail-title" style="margin:0">Игрок</h2>
+        <div style="display:flex;gap:8px">
+          <button id="delete-player-btn" class="btn btn-danger" type="button">Удалить игрока</button>
+          <button id="close-detail" class="btn" type="button">Закрыть</button>
+        </div>
+      </div>
+      <div id="detail-cans" class="grid-cans"></div>
+      <div id="detail-meta" class="muted" style="font-size:12px;margin-bottom:10px"></div>
+      <h2 style="margin:10px 0 8px">Последние события (до 200)</h2>
+      <div id="detail-tl" class="tl"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'https://gameweb-api.repkine-gameweb.workers.dev';
+    const KEY_STORE = 'gw_admin_key';
+    const LEVELS = [
+      ['cabj', '1. Курьяново'], ['repkine', '2. Школа'], ['gumus', '3. Хоррор'],
+      ['listr', '4. Ночное озеро'], ['ded', '5. Казахстан'], ['secret_vhs', '7. Дача VHS']
+    ];
+    const CANS = [
+      ['энергетик_флэш', 'Flash Up'], ['энергетик_горилла', 'Gorilla Energy'],
+      ['энергетик', 'Tornado'], ['энергетик_буян', 'Burn'],
+      ['энергетик_адреналин', 'Adrenaline Rush'], ['энергетик_монстр', 'Black Monster'],
+      ['энергетик_драйв', 'Drive Me'], ['энергетик_редбулл', 'Red Bull'],
+      ['энергетик_еон', 'E-ON'], ['энергетик_хоткэт', 'Hot Cat']
+    ];
+    let allPlayers = [];
+    let selectedPlayer = null;
+    const $ = (id) => document.getElementById(id);
+    const fmtTime = (s) => { s = Math.max(0, Number(s)||0); return s < 60 ? s + 'с' : Math.floor(s/60) + 'м ' + (s%60) + 'с'; };
+    const fmtDate = (iso) => iso ? new Date(iso).toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '—';
+    const getKey = () => sessionStorage.getItem(KEY_STORE) || '';
+
+    async function api(path, opts) {
+      const r = await fetch(API_BASE + path, {
+        method: (opts && opts.method) || 'GET',
+        headers: { 'X-Admin-Key': getKey() }
+      });
+      if (r.status === 401) throw new Error('AUTH');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }
+
+    function renderPlayers() {
+      const q = ($('search').value || '').trim().toLowerCase();
+      const rows = allPlayers.filter((p) => !q || p.display_name.toLowerCase().includes(q) || p.handle.includes(q));
+      const tb = $('players-body');
+      tb.innerHTML = '';
+      if (!rows.length) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td colspan="8" class="muted">Пока никого нет</td>';
+        tb.appendChild(tr); return;
+      }
+      rows.forEach((p) => {
+        const tr = document.createElement('tr');
+        tr.className = 'player-row';
+        const vals = [p.display_name, `${p.completed_count} ур.`, `⚡ ${p.energy_count}/10`, `${p.last_level || '—'} / ${p.last_scene || '—'}`, fmtTime(p.play_seconds), p.deaths_count, p.sessions_count, fmtDate(p.last_seen_at)];
+        vals.forEach((v) => { const td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); });
+        tr.addEventListener('click', () => openPlayer(p.id));
+        tb.appendChild(tr);
+      });
+    }
+
+    async function openPlayer(id) {
+      try {
+        const d = await api('/api/admin/player/' + encodeURIComponent(id));
+        selectedPlayer = d.player;
+        $('detail-panel').classList.remove('hide');
+        $('detail-title').textContent = `👤 ${d.player.display_name} (${d.player.sessions_count} сесс., ${fmtTime(d.player.play_seconds)})`;
+        const owned = new Set((d.profile && d.profile.energy) || []);
+        $('detail-cans').innerHTML = '';
+        CANS.forEach(([cid, label]) => {
+          const div = document.createElement('div');
+          div.className = 'can' + (owned.has(cid) ? ' on' : '');
+          div.textContent = `${owned.has(cid) ? '✓' : '·'} ${label}`;
+          $('detail-cans').appendChild(div);
+        });
+        const facts = Object.keys((d.profile && d.profile.facts) || {}).join(', ') || 'нет';
+        const carry = ((d.profile && d.profile.carry) || []).join(', ') || 'нет';
+        const mem = ((d.profile && d.profile.memories) || []).join(', ') || 'нет';
+        $('detail-meta').textContent = `Вещи: ${carry} | Память: ${mem} | Факты: ${facts}`;
+        const tl = $('detail-tl');
+        tl.innerHTML = '';
+        (d.events || []).forEach((ev) => {
+          const row = document.createElement('div');
+          row.className = 'tl-item';
+          const c1 = document.createElement('span'); c1.className = 'muted'; c1.textContent = fmtDate(ev.created_at);
+          const c2 = document.createElement('strong'); c2.textContent = ev.event_type;
+          const c3 = document.createElement('span');
+          const pStr = ev.payload && Object.keys(ev.payload).length ? ' ' + JSON.stringify(ev.payload) : '';
+          c3.textContent = `${ev.level_id || '—'} / ${ev.scene_id || '—'}${pStr}`;
+          row.append(c1, c2, c3);
+          tl.appendChild(row);
+        });
+        $('detail-panel').scrollIntoView({ behavior: 'smooth' });
+      } catch (e) { alert('Не удалось загрузить игрока: ' + e.message); }
+    }
+
+    async function loadOverview() {
+      const data = await api('/api/admin/overview');
+      const s = data.summary || {};
+      allPlayers = data.players || [];
+      $('kpis').innerHTML = '';
+      [['Игроков', s.players_count], ['Сессий', s.sessions_count], ['Пройдено уровней', s.completed_total], ['Смертей', s.deaths_total], ['Среднее ⚡', `${s.avg_energy}/10`]]
+        .forEach(([lbl, val]) => {
+          const el = document.createElement('div'); el.className = 'kpi';
+          el.innerHTML = `<div class="muted" style="font-size:12px"></div><div class="val"></div>`;
+          el.children[0].textContent = lbl; el.children[1].textContent = String(val ?? 0);
+          $('kpis').appendChild(el);
+        });
+      const maxStart = Math.max(1, ...LEVELS.map(([id]) => ((data.funnel || {})[id] || {}).started || 0), allPlayers.length);
+      $('funnel').innerHTML = '';
+      LEVELS.forEach(([id, title]) => {
+        const f = (data.funnel || {})[id] || { started: 0, completed: 0 };
+        const row = document.createElement('div'); row.className = 'funnel-row';
+        const lbl = document.createElement('span'); lbl.textContent = title;
+        const bar = document.createElement('div'); bar.className = 'bar-bg';
+        const bs = document.createElement('div'); bs.className = 'bar-start'; bs.style.width = `${Math.min(100, (f.started / maxStart) * 100)}%`;
+        const bd = document.createElement('div'); bd.className = 'bar-done'; bd.style.width = `${Math.min(100, (f.completed / maxStart) * 100)}%`;
+        bar.append(bs, bd);
+        const cnt = document.createElement('span'); cnt.className = 'muted'; cnt.textContent = `${f.started} / ${f.completed}`;
+        row.append(lbl, bar, cnt);
+        $('funnel').appendChild(row);
+      });
+      renderPlayers();
+      $('gate').classList.add('hide');
+      $('app').classList.remove('hide');
+    }
+
+    async function tryLogin() {
+      const val = ($('key-input').value || '').trim();
+      if (!val) { $('gate-err').textContent = 'Введи код'; return; }
+      sessionStorage.setItem(KEY_STORE, val);
+      $('gate-err').textContent = '';
+      try { await loadOverview(); }
+      catch (e) {
+        sessionStorage.removeItem(KEY_STORE);
+        $('gate-err').textContent = e.message === 'AUTH' ? 'Неверный админ-код' : ('Ошибка: ' + e.message);
+      }
+    }
+
+    $('login-btn').addEventListener('click', tryLogin);
+    $('key-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
+    $('refresh-btn').addEventListener('click', () => loadOverview().catch((e) => alert(e.message)));
+    $('logout-btn').addEventListener('click', () => { sessionStorage.removeItem(KEY_STORE); location.reload(); });
+    $('search').addEventListener('input', renderPlayers);
+    $('close-detail').addEventListener('click', () => { selectedPlayer = null; $('detail-panel').classList.add('hide'); });
+    $('delete-player-btn').addEventListener('click', async () => {
+      if (!selectedPlayer) return;
+      if (!confirm(`Удалить игрока «${selectedPlayer.display_name}» и все его события из базы?`)) return;
+      try {
+        await api('/api/admin/player/' + encodeURIComponent(selectedPlayer.id), { method: 'DELETE' });
+        selectedPlayer = null;
+        $('detail-panel').classList.add('hide');
+        await loadOverview();
+      } catch (e) {
+        alert('Не удалось удалить игрока: ' + e.message);
+      }
+    });
+    if (getKey()) loadOverview().catch(() => { sessionStorage.removeItem(KEY_STORE); });
+  </script>
+</body>
+</html>

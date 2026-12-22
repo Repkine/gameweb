@@ -1,0 +1,235 @@
+{
+  "_comment": "Играбельная сцена: карта 3/4 сверху-сбоку, ходьба с коллизиями. Проходимые зоны — в collision.json рядом. Пути относительно game/.",
+  "type": "playable",
+  "id": "shop",
+  "title": "Магазин «Авокадо»",
+  "map": "../levels/cabj/scenes/scene3/map.png",
+  "collision": "../levels/cabj/scenes/scene3/collision.json",
+  "spawn": {
+    "x": 640,
+    "y": 580
+  },
+  "spawns": {
+    "from_old": {
+      "x": 1130,
+      "y": 580,
+      "facing": "left"
+    },
+    "from_pond": {
+      "x": 640,
+      "y": 575,
+      "facing": "up"
+    },
+    "from_exit": {
+      "x": 150,
+      "y": 580,
+      "facing": "side"
+    }
+  },
+  "actors": [
+    {
+      "character": "ildus",
+      "action": "stand",
+      "x": 570,
+      "y": 345,
+      "if": {
+        "flags": [
+          "ильдус_получил_отвёртку"
+        ],
+        "notFlags": [
+          "сиги_куплены"
+        ]
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "name": "зайти в магазин",
+      "zone": {
+        "type": "rect",
+        "x": 405,
+        "y": 330,
+        "w": 145,
+        "h": 75
+      },
+      "hint": "F — зайти в магазин",
+      "if": {
+        "notFlags": [
+          "магазин_отказ"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/cabj/dialogs/seller.json"
+      }
+    },
+    {
+      "name": "поговорить с Ильдусом у магазина",
+      "zone": {
+        "type": "rect",
+        "x": 490,
+        "y": 330,
+        "w": 170,
+        "h": 90
+      },
+      "hint": "F — поговорить с Ильдусом",
+      "if": {
+        "flags": [
+          "ильдус_получил_отвёртку"
+        ],
+        "notFlags": [
+          "сиги_куплены"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/cabj/dialogs/ildus_shop.json"
+          },
+          {
+            "type": "flash",
+            "text": "Способность Кабжа разблокирована"
+          }
+        ]
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "Кабж вспоминает про Ильдуса",
+      "on": "zone",
+      "once": true,
+      "zone": {
+        "type": "rect",
+        "x": 40,
+        "y": 510,
+        "w": 1200,
+        "h": 150
+      },
+      "if": {
+        "flags": [
+          "магазин_отказ"
+        ],
+        "notFlags": [
+          "знаем_про_ильдуса"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/cabj/dialogs/cabj_ildus.json"
+      }
+    },
+    {
+      "name": "первый дым у магазина",
+      "on": "smoke",
+      "once": true,
+      "zone": {
+        "type": "rect",
+        "x": 340,
+        "y": 320,
+        "w": 360,
+        "h": 210
+      },
+      "if": {
+        "flags": [
+          "сиги_куплены"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "seller",
+        "lines": [
+          {
+            "character": "seller",
+            "text": "Репкин, я тебя вижу!"
+          },
+          {
+            "character": "seller",
+            "text": "Шарф тоже вижу!"
+          }
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "энергетик_флэш",
+      "name": "Flash Up",
+      "sprite": "../levels/cabj/items/flash_up.png",
+      "x": 780,
+      "y": 425,
+      "keep": true,
+      "carry": true,
+      "hint": "F — подобрать Flash Up"
+    }
+  ],
+  "exits": [
+    {
+      "name": "вниз через дорогу — на пруд",
+      "zone": {
+        "type": "rect",
+        "x": 140,
+        "y": 632,
+        "w": 980,
+        "h": 28
+      },
+      "to": "pond",
+      "spawn": "from_shop"
+    },
+    {
+      "name": "правый край — в Старое Курьяново",
+      "zone": {
+        "type": "rect",
+        "x": 1185,
+        "y": 500,
+        "w": 55,
+        "h": 160
+      },
+      "to": "old",
+      "spawn": "from_shop"
+    },
+    {
+      "name": "левый край — на выезд (финал)",
+      "zone": {
+        "type": "rect",
+        "x": 40,
+        "y": 500,
+        "w": 55,
+        "h": 160
+      },
+      "to": "exit",
+      "spawn": "from_shop",
+      "if": {
+        "flags": [
+          "сиги_куплены"
+        ]
+      },
+      "blocked": {
+        "bubble": "Без сигарет никуда не пойдём."
+      }
+    }
+  ],
+  "light": {
+    "angle": 14,
+    "length": 0.48,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x121620",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "vignette": 0.5,
+    "propTint": "0xc8ced8",
+    "fog": {
+      "y": 460,
+      "height": 260,
+      "color": "0x8a95a8",
+      "alpha": 0.12,
+      "speed": 9
+    }
+  }
+}

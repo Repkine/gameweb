@@ -1,0 +1,175 @@
+{
+  "_comment": "Играбельная сцена: карта 3/4 сверху-сбоку, ходьба с коллизиями. Проходимые зоны — в collision.json рядом. Пути относительно game/.",
+  "type": "playable",
+  "id": "pond",
+  "title": "Пруд с детской площадкой",
+  "map": "../levels/cabj/scenes/scene4/map.png",
+  "collision": "../levels/cabj/scenes/scene4/collision.json",
+  "spawn": {
+    "x": 400,
+    "y": 630
+  },
+  "spawns": {
+    "from_shop": {
+      "x": 400,
+      "y": 630,
+      "facing": "up"
+    }
+  },
+  "actors": [
+    {
+      "character": "ildus",
+      "action": "lie_drunk",
+      "x": 950,
+      "y": 500,
+      "if": {
+        "notFlags": [
+          "ильдус_получил_отвёртку"
+        ]
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "name": "отдать отвёртку Ильдусу",
+      "zone": {
+        "type": "rect",
+        "x": 840,
+        "y": 455,
+        "w": 220,
+        "h": 120
+      },
+      "hint": "F — отдать отвёртку",
+      "if": {
+        "items": [
+          "отвёртка"
+        ],
+        "notFlags": [
+          "ильдус_получил_отвёртку"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/cabj/dialogs/ildus_2.json"
+      }
+    },
+    {
+      "name": "переспросить Ильдуса",
+      "zone": {
+        "type": "rect",
+        "x": 840,
+        "y": 455,
+        "w": 220,
+        "h": 120
+      },
+      "hint": "F — поговорить с Ильдусом",
+      "if": {
+        "flags": [
+          "ильдус_просит_отвёртку"
+        ],
+        "notItems": [
+          "отвёртка"
+        ],
+        "notFlags": [
+          "ильдус_получил_отвёртку"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "ildus",
+        "text": "Отвёртку принеси, без неё никак. От развилки — всё время влево, три раза подряд."
+      }
+    },
+    {
+      "name": "поговорить с Ильдусом",
+      "zone": {
+        "type": "rect",
+        "x": 840,
+        "y": 455,
+        "w": 220,
+        "h": 120
+      },
+      "hint": "F — поговорить с Ильдусом",
+      "if": {
+        "flags": [
+          "знаем_про_ильдуса"
+        ],
+        "notFlags": [
+          "ильдус_просит_отвёртку"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/cabj/dialogs/ildus_1.json"
+      }
+    },
+    {
+      "name": "осмотреть спящего мужика",
+      "zone": {
+        "type": "rect",
+        "x": 840,
+        "y": 455,
+        "w": 220,
+        "h": 120
+      },
+      "hint": "F — осмотреть",
+      "if": {
+        "notFlags": [
+          "знаем_про_ильдуса"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "player",
+        "text": "Мужик какой-то спит. Не будем будить."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "энергетик_горилла",
+      "name": "Gorilla Energy",
+      "sprite": "../levels/cabj/items/gorilla.png",
+      "x": 615,
+      "y": 350,
+      "keep": true,
+      "carry": true,
+      "hint": "F — подобрать Gorilla Energy"
+    }
+  ],
+  "exits": [
+    {
+      "name": "нижняя кромка тротуара — через дорогу к магазину",
+      "zone": {
+        "type": "rect",
+        "x": 40,
+        "y": 668,
+        "w": 1200,
+        "h": 24
+      },
+      "to": "shop",
+      "spawn": "from_pond"
+    }
+  ],
+  "light": {
+    "angle": 14,
+    "length": 0.48,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x121620",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "vignette": 0.5,
+    "propTint": "0xc8ced8",
+    "fog": {
+      "y": 460,
+      "height": 260,
+      "color": "0x8a95a8",
+      "alpha": 0.12,
+      "speed": 9
+    }
+  }
+}

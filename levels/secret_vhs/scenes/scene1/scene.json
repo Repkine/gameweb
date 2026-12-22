@@ -1,0 +1,387 @@
+{
+  "type": "playable",
+  "id": "dacha_vhs",
+  "title": "Дача VHS (2017) — Общий финал",
+  "map": "../levels/secret_vhs/scenes/scene1/map.png",
+  "collision": "../levels/secret_vhs/scenes/scene1/collision.json",
+  "spawn": {
+    "x": 640,
+    "y": 560
+  },
+  "playerHeight": 132,
+  "hideActiveActor": true,
+  "allowVehicle": false,
+  "actors": [
+    {
+      "character": "repkine",
+      "action": "glasses_think",
+      "x": 730,
+      "y": 465
+    },
+    {
+      "character": "ded",
+      "action": "flask_sip",
+      "x": 380,
+      "y": 465
+    },
+    {
+      "character": "gosha",
+      "action": "backpack_dig",
+      "x": 260,
+      "y": 540
+    },
+    {
+      "character": "listr",
+      "action": "keys_twirl",
+      "x": 960,
+      "y": 530
+    },
+    {
+      "character": "gumus",
+      "action": "think_deep",
+      "x": 540,
+      "y": 455
+    },
+    {
+      "character": "cabj",
+      "action": "smoke_sit",
+      "x": 1080,
+      "y": 490
+    }
+  ],
+  "interactions": [
+    {
+      "name": "витрина энергонов",
+      "zone": {
+        "type": "rect",
+        "x": 540,
+        "y": 390,
+        "w": 200,
+        "h": 75
+      },
+      "hint": "F — осмотреть полку энергонов (кликни G → ⚡)",
+      "action": {
+        "type": "bubble",
+        "character": "gumus",
+        "text": "Открой G → вкладка ⚡, там вся наша коллекция. Погодите… А мы хоть одну банку выпили?"
+      }
+    },
+    {
+      "name": "VHS-кассета 1",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (баня)",
+      "if": {
+        "counters": {
+          "vhs_reel": 0
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/vhs_pool_yard.png"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "«Бассейн, монитор на улице и удлинитель через весь двор — лето на даче!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VHS-кассета 2",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (багажник)",
+      "if": {
+        "counters": {
+          "vhs_reel": 1
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/gumus/scenes/scene3/layers/vhs_trunk.png"
+          },
+          {
+            "type": "bubble",
+            "character": "listr",
+            "text": "«Саню забыли!! А-а-а! Поздравьте World of Tanks с десятилетием!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VHS-кассета 3",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (эскалатор)",
+      "if": {
+        "counters": {
+          "vhs_reel": 2
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/listr/scenes/scene3/layers/cg_floating_nails.png"
+          },
+          {
+            "type": "bubble",
+            "character": "listr",
+            "text": "«Я же говорил — водоплавающие гвозди! Реально не тонут!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VHS-кассета 4",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (Магзи)",
+      "if": {
+        "counters": {
+          "vhs_reel": ">=3"
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/vhs_fireworks.png"
+          },
+          {
+            "type": "bubble",
+            "character": "ded",
+            "text": "«С Новым годом, пацаны! Вон какой салют над дачей!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "тост у стола",
+      "zone": {
+        "type": "rect",
+        "x": 310,
+        "y": 405,
+        "w": 140,
+        "h": 110
+      },
+      "hint": "F — место у стола (тост за Сашу)",
+      "action": {
+        "type": "bubble",
+        "character": "ded",
+        "text": "И за тебя, и за Сашу! Вы меня не упакуете! (Писк резиновой свиньи.)"
+      }
+    },
+    {
+      "name": "джеркбокс",
+      "zone": {
+        "type": "rect",
+        "x": 190,
+        "y": 470,
+        "w": 140,
+        "h": 110
+      },
+      "hint": "F — барсетка с пультом (джеркбокс)",
+      "action": {
+        "type": "bubble",
+        "character": "gosha",
+        "text": "Когда мы снова пойдём играть в джеркбокс? Вот пульт — фокус показываю!"
+      }
+    },
+    {
+      "name": "ковёр",
+      "zone": {
+        "type": "rect",
+        "x": 520,
+        "y": 545,
+        "w": 240,
+        "h": 90
+      },
+      "hint": "F — осмотреть ковёр",
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "lines": [
+          {
+            "character": "ded",
+            "text": "Гриш, тут нет коврика."
+          },
+          {
+            "character": "gumus",
+            "text": "Это ковёр."
+          }
+        ]
+      }
+    },
+    {
+      "name": "перчатки у стены",
+      "zone": {
+        "type": "rect",
+        "x": 990,
+        "y": 405,
+        "w": 110,
+        "h": 95
+      },
+      "hint": "F — красные боксёрские перчатки",
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "text": "О, перчатки из 2017-го! Кто на армрестлинг? Только без смарчи!"
+      }
+    },
+    {
+      "name": "общее фото",
+      "zone": {
+        "type": "rect",
+        "x": 90,
+        "y": 390,
+        "w": 170,
+        "h": 95
+      },
+      "hint": "F — сделать общую фотку у ёлки!",
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/secret_vhs/dialogs/group_photo.json",
+            "skin": "screen"
+          },
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/ny_postcard.png"
+          },
+          {
+            "type": "flash",
+            "text": "ВСЕ ШЕСТЕРО! С Новым годом!"
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "дверь на крыльцо (в меню)",
+      "zone": {
+        "type": "rect",
+        "x": 1100,
+        "y": 390,
+        "w": 115,
+        "h": 85
+      },
+      "to": ""
+    }
+  ],
+  "light": {
+    "angle": 10,
+    "length": 0.44,
+    "alpha": 0.3
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x0e0c14",
+      "alpha": 0.14,
+      "multiply": false
+    },
+    "glows": [
+      {
+        "x": 195,
+        "y": 285,
+        "w": 300,
+        "h": 340,
+        "color": "0xffc06a",
+        "alpha": 0.15
+      },
+      {
+        "x": 830,
+        "y": 255,
+        "w": 300,
+        "h": 260,
+        "color": "0x5ea6ff",
+        "alpha": 0.16
+      },
+      {
+        "x": 1100,
+        "y": 310,
+        "w": 240,
+        "h": 320,
+        "color": "0x7aa4e0",
+        "alpha": 0.13
+      }
+    ],
+    "dust": {
+      "x": 120,
+      "y": 180,
+      "w": 1040,
+      "h": 420,
+      "color": "0xffe0ad",
+      "alpha": 0.28,
+      "count": 22,
+      "frequency": 340
+    },
+    "vignette": 0.52,
+    "propTint": "0xd8ccc0"
+  }
+}

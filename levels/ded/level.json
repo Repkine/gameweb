@@ -1,0 +1,167 @@
+{
+  "_comment": "Пятый уровень по сюжету: Индиана Джонс в Казахстане. Золотая траншея (Bomberman), кидала-телохранитель Алихан, степные чабаны и побег на верблюде.",
+  "id": "ded",
+  "title": "Казахстан: Золото и верблюд Деда",
+  "author": "repkine",
+
+  "characters": [
+    "repkine",
+    "cabj",
+    "gumus",
+    "listr",
+    { "id": "ded", "if": { "flags": ["дед_спасён"] } }
+  ],
+
+  "player": {
+    "id": "repkine_g",
+    "name": "Репкайн",
+    "image": "../levels/gumus/characters/sprites/portrait_repkine_g.png",
+    "height": 495,
+    "x": 10,
+    "y": 15
+  },
+
+  "portraits": {
+    "ded_indy": {
+      "name": "Дед (Саня Кумысыч)",
+      "image": "../levels/ded/characters/sprites/portrait_ded_indy.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "ded_smile": {
+      "name": "Дед (Саня Кумысыч)",
+      "image": "../levels/ded/characters/sprites/portrait_ded_smile.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "chaban_angry": {
+      "name": "Чабан",
+      "image": "../levels/ded/characters/sprites/portrait_chaban_angry.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "repkine_smug": {
+      "name": "Репкайн",
+      "image": "../levels/gumus/characters/sprites/portrait_repkine_smug.png",
+      "height": 495,
+      "x": 10,
+      "y": 15
+    },
+    "emilia": {
+      "name": "Эмилия",
+      "image": "../levels/ded/characters/sprites/portrait_emilia.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "alikhan": {
+      "name": "Алихан (телохранитель)",
+      "image": "../levels/ded/characters/sprites/portrait_alikhan.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "chaban": {
+      "name": "Чабан",
+      "image": "../levels/ded/characters/sprites/portrait_chaban.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "cabj_p": {
+      "name": "Кабж",
+      "image": "../levels/listr/characters/sprites/portrait_cabj.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "gumus_left": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_g.png",
+      "height": 515,
+      "x": 10,
+      "y": 10,
+      "flip": true
+    },
+    "listr_p": {
+      "name": "Листр",
+      "image": "../levels/listr/characters/sprites/portrait_listr.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    }
+  },
+
+  "items": {
+    "пиратская_повязка": {
+      "name": "Пиратская повязка Деда",
+      "sprite": "../levels/ded/items/pirate_eyepatch.png",
+      "description": "«А ты попробуй на два глаза в лупу посмотреть». Уважает чабан; пригодится на фото дачи.",
+      "category": "memory",
+      "keep": true,
+      "carry": true
+    },
+    "полевой_журнал": {
+      "name": "Журнал Сани Кумысыча",
+      "sprite": "../levels/ded/items/field_journal.png",
+      "description": "Сектор Hot Cat, старые фото лысого Деда и 27 красных крестиков «тут ловит Эмилия».",
+      "category": "memory",
+      "keep": true,
+      "carry": true
+    },
+    "расписка_алихана": {
+      "name": "Расписка Алихана",
+      "sprite": "../levels/ded/items/alikhan_receipt.png",
+      "description": "Три разных «верну завтра» одним почерком. Веский аргумент для арбитражного суда!",
+      "category": "quest",
+      "keep": true,
+      "carry": false
+    },
+    "водоплавающий_гвоздь": {
+      "name": "Водоплавающий гвоздь",
+      "sprite": "../levels/listr/items/floating_nail.png",
+      "description": "Опусти в ведро у ящиков в лагере Деда — геолог определит жилу Hot Cat!",
+      "category": "carry",
+      "keep": true,
+      "carry": true,
+      "use": {
+        "near": { "place": "steppe_camp", "zone": { "type": "rect", "x": 930, "y": 370, "w": 260, "h": 140 } },
+        "consume": false,
+        "action": {
+          "type": "sequence",
+          "steps": [
+            { "type": "set", "set": { "flags": ["гвоздь_изучен"] } },
+            { "type": "flash", "text": "Месторождение «С пирса»! Гвоздь указал на точный блик Hot Cat в траншее!" },
+            { "type": "bubble", "character": "ded", "text": "Сталь… Погоди, она ж плавает! Так и запишем: месторождение «С пирса»." }
+          ]
+        }
+      }
+    },
+    "энергетик_еон": {
+      "name": "E-ON",
+      "sprite": "../levels/ded/items/e_on.png",
+      "keep": true,
+      "carry": true,
+      "description": "Чёрно-лаймовая классика 2010-х. Ускоряет прыжок верблюда в степи (энергон 1/2)."
+    },
+    "энергетик_хоткэт": {
+      "name": "Hot Cat",
+      "sprite": "../levels/ded/items/hot_cat.png",
+      "keep": true,
+      "carry": true,
+      "description": "Огненная банка из золотой траншеи. +1 радиус шашки и +1 HP на верблюде (энергон 2/2)."
+    }
+  },
+
+  "scenes": [
+    "../levels/ded/scenes/scene1/scene.json",
+    "../levels/ded/scenes/scene2/scene.json",
+    "../levels/ded/scenes/scene3/scene.json",
+    "../levels/ded/scenes/scene4/scene.json",
+    "../levels/ded/scenes/scene5/scene.json",
+    "../levels/ded/scenes/scene6/scene.json"
+  ]
+}

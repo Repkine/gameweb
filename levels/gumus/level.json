@@ -1,0 +1,136 @@
+{
+  "_comment": "Третий уровень по сюжету: хоррор-комедия в хате Гумуса. Играем за Репкайна и Кабжа, по ходу уровня спасаем Гумуса и получаем его способность «Давить смарчу». Пути относительно game/.",
+  "id": "gumus",
+  "title": "Хоррор в хате: Магзи и Чудовище",
+  "author": "repkine",
+
+  "characters": [
+    "repkine",
+    "cabj",
+    { "id": "gumus", "if": { "flags": ["гумус_спасён"] } }
+  ],
+
+  "player": {
+    "id": "repkine_g",
+    "name": "Репкайн",
+    "image": "../levels/gumus/characters/sprites/portrait_repkine_g.png",
+    "height": 495,
+    "x": 10,
+    "y": 15
+  },
+
+  "portraits": {
+    "gumus_g": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_g.png",
+      "height": 515,
+      "x": 10,
+      "y": 10
+    },
+    "gumus_panic": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_panic.png",
+      "height": 515,
+      "x": 10,
+      "y": 10
+    },
+    "repkine_smug": {
+      "name": "Репкайн",
+      "image": "../levels/gumus/characters/sprites/portrait_repkine_smug.png",
+      "height": 495,
+      "x": 10,
+      "y": 15
+    },
+    "magzi_g": {
+      "name": "Магзи",
+      "image": "../levels/gumus/characters/sprites/portrait_magzi_g.png",
+      "height": 620,
+      "x": 10,
+      "y": 20
+    },
+    "cabj_p": {
+      "name": "Кабж",
+      "image": "../levels/listr/characters/sprites/portrait_cabj.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    }
+  },
+
+  "items": {
+    "энергетик_адреналин": {
+      "name": "Adrenaline Rush",
+      "sprite": "../levels/gumus/items/adrenaline_rush.png",
+      "keep": true,
+      "carry": true,
+      "description": "Классическая чёрно-оранжевая банка 2010-х. Коллекционный энергон (1/2 на уровне)."
+    },
+    "энергетик_монстр": {
+      "name": "Black Monster",
+      "sprite": "../levels/gumus/items/black_monster.png",
+      "keep": true,
+      "carry": true,
+      "description": "Легендарная банка с зелёными когтями, выбита из Магзи и Чудовища. Коллекционный энергон (2/2 на уровне)."
+    },
+    "винт_ильдуса": {
+      "name": "Лишний винт Ильдуса",
+      "sprite": "../levels/cabj/items/ildus_screw.png",
+      "description": "Починить контакт в щитке тамбура Гумуса (подсветка схемы засад).",
+      "category": "carry",
+      "keep": true,
+      "carry": true,
+      "use": {
+        "near": { "place": "entrance", "zone": { "type": "rect", "x": 620, "y": 335, "w": 220, "h": 110 } },
+        "consume": false,
+        "action": {
+          "type": "sequence",
+          "steps": [
+            { "type": "set", "set": { "flags": ["схема_засад"] } },
+            { "type": "flash", "text": "Винт Ильдуса идеально встал в щит! Свет мигнул!" },
+            { "type": "bubble", "character": "repkine", "text": "О! На схеме видно две засады: на первой гаси фонарик, на второй — в шкаф и гаси свет!" }
+          ]
+        }
+      }
+    },
+    "жёлтый_медведь": {
+      "name": "Жёлтый медведь",
+      "sprite": "../levels/gumus/items/yellow_bear.png",
+      "description": "Плюшевый тотем из комнаты Гумуса. Не понравится Магзи, а на озере сгодится испытателем плота.",
+      "category": "carry",
+      "carry": true,
+      "keep": false
+    },
+    "говно_аркадия": {
+      "name": "Подарок Аркадия",
+      "sprite": "../levels/repkine/scenes/scene6/layers/arkady_gift.png",
+      "keep": true,
+      "description": "Подарок бомжа Аркадия. Выбросить нельзя, но в подвале Магзи можно кинуть или обмазать!",
+      "use": {
+        "near": { "place": "theater", "zone": { "type": "rect", "x": 430, "y": 310, "w": 260, "h": 190 } },
+        "if": { "notFlags": ["чудовище_побеждено"] },
+        "action": {
+          "type": "sequence",
+          "steps": [
+            { "type": "set", "set": { "flags": ["магзи_обмазан", "босс_ослаблен", "магзи_разозлился"] } },
+            { "type": "flash", "text": "Магзи обмазан подарком Аркадия! Он взвыл и зовёт Чудовище!" },
+            { "type": "bubble", "character": "magzi_g", "at": { "x": 560, "y": 230 }, "text": "ФУ БЛЯТЬ!! ВСЁ, СПЕКТАКЛЬ ОКОНЧЕН — ЧУДОВИЩЕ, РАЗОРВИ ИХ!!" },
+            { "type": "exit", "to": "boss_theater" }
+          ]
+        }
+      }
+    }
+  },
+
+  "screamers": {
+    "monster": "../levels/gumus/scenes/scene2/layers/screamer_monster.png",
+    "magzi": "../levels/gumus/scenes/scene2/layers/screamer_magzi.png"
+  },
+
+  "scenes": [
+    "../levels/gumus/scenes/scene1/scene.json",
+    "../levels/gumus/scenes/scene2/scene.json",
+    "../levels/gumus/scenes/scene3/scene.json",
+    "../levels/gumus/scenes/scene4/scene.json",
+    "../levels/gumus/scenes/scene5/scene.json"
+  ]
+}

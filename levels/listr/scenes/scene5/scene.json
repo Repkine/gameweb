@@ -1,0 +1,14 @@
+{
+  "type": "night_drive",
+  "id": "night_highway",
+  "title": "Ночная трасса домой",
+  "carSprite": "../vehicles/chetyrka/sprites/chetyrka_side.png",
+  "layers": {
+    "forest": "../levels/listr/scenes/scene5/layers/road_forest_bg.png",
+    "pothole": "../levels/listr/scenes/scene5/layers/hazard_pothole.png",
+    "log": "../levels/listr/scenes/scene5/layers/hazard_log.png",
+    "deer": "../levels/listr/scenes/scene5/layers/hazard_deer.png"
+  },
+  "distance": 1000,
+  "exit": { "to": "" }
+}

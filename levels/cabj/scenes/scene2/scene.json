@@ -1,0 +1,116 @@
+{
+  "_comment": "Играбельная сцена: карта 3/4 сверху-сбоку, ходьба с коллизиями. Проходимые зоны — в collision.json рядом. Пути относительно game/.",
+  "type": "playable",
+  "id": "old",
+  "title": "Старое Курьяново",
+  "map": "../levels/cabj/scenes/scene2/map.png",
+  "collision": "../levels/cabj/scenes/scene2/collision.json",
+  "spawn": {
+    "x": 640,
+    "y": 600
+  },
+  "spawns": {
+    "from_stop": {
+      "x": 640,
+      "y": 600,
+      "facing": "up"
+    },
+    "from_shop": {
+      "x": 690,
+      "y": 230,
+      "facing": "down"
+    },
+    "from_crossroad": {
+      "x": 220,
+      "y": 405,
+      "facing": "side"
+    }
+  },
+  "exits": [
+    {
+      "name": "верх дороги — в магазин «Авокадо»",
+      "zone": {
+        "type": "rect",
+        "x": 640,
+        "y": 150,
+        "w": 100,
+        "h": 45
+      },
+      "to": "shop",
+      "spawn": "from_old"
+    },
+    {
+      "name": "низ дороги — на остановку",
+      "zone": {
+        "type": "rect",
+        "x": 440,
+        "y": 650,
+        "w": 420,
+        "h": 45
+      },
+      "to": "stop",
+      "spawn": "from_old"
+    },
+    {
+      "name": "съезд налево — в лабиринт",
+      "zone": {
+        "type": "rect",
+        "x": 60,
+        "y": 380,
+        "w": 90,
+        "h": 60
+      },
+      "to": "crossroad",
+      "spawn": "from_east",
+      "if": {
+        "flags": [
+          "ильдус_просит_отвёртку"
+        ]
+      },
+      "blocked": {
+        "bubble": "Нам туда не надо."
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "облачко про магазин",
+      "on": "enter",
+      "once": true,
+      "if": {
+        "flags": [
+          "cabj_согласился"
+        ],
+        "notFlags": [
+          "магазин_отказ"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "cabj_k",
+        "text": "Магазин наверху, пошли."
+      }
+    }
+  ],
+  "light": {
+    "angle": 14,
+    "length": 0.48,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x121620",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "vignette": 0.5,
+    "propTint": "0xc8ced8",
+    "fog": {
+      "y": 460,
+      "height": 260,
+      "color": "0x8a95a8",
+      "alpha": 0.12,
+      "speed": 9
+    }
+  }
+}

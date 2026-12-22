@@ -1,0 +1,93 @@
+{
+  "_comment": "Уровень про repkine — второй по сюжету. Пока пустой: сцены появятся по мере проработки. Уровень без сцен показывается в меню серым и не открывается, чтобы не создавать вид готового.",
+
+  "_id_comment": "id — постоянное имя уровня, по нему работает отладочная ссылка ?level=repkine. Место в сюжете задаётся порядком в game/levels.json, а не этим полем.",
+  "id": "repkine",
+
+  "title": "Уровень про repkine",
+  "author": "kustchesnoka",
+
+  "_characters_comment": "На этом уровне у игрока repkine и уже открытый на прошлом уровне cabj. Список задаётся явно: порядок уровней ещё будет меняться, и состав, вычисленный из номера, сломался бы при первой перестановке.",
+  "characters": ["cabj", "repkine"],
+
+  "_portraits_comment": "Реестр портретов уровня. Разговору поверх карты своего реестра взять неоткуда — он читает уровень, — а в сцене 1 те же портреты объявлены ещё раз у себя: описание сцены главнее, и переписывать её ради этого незачем. id обязаны быть уникальны на всю игру: ключ текстуры в движке — portrait_<id> без имени уровня.",
+  "player": {
+    "id": "repkine", "name": "Репкайн",
+    "image": "../levels/repkine/characters/sprites/portrait_repkine.png",
+    "height": 660, "x": -30, "y": 70
+  },
+  "portraits": {
+    "cabj": {
+      "name": "Кабж",
+      "image": "../levels/repkine/characters/sprites/portrait_cabj.png",
+      "height": 520, "x": 20
+    },
+    "_arkady_comment": "У Аркадия два портрета: обычный и злой. Второй — обычная запись реестра, узел разговора называет её по id и меняет лицо прямо посреди сцены.",
+    "arkady": {
+      "name": "Аркадий",
+      "image": "../levels/repkine/characters/sprites/portrait_arkady.png",
+      "height": 560, "x": 20
+    },
+    "arkady_angry": {
+      "name": "Аркадий",
+      "image": "../levels/repkine/characters/sprites/portrait_arkady_angry.png",
+      "height": 560, "x": 20
+    },
+    "_galina_comment": "Кассирша «МакМастера». Взрослая женщина среди школьников, но не выше их: она сидит за стойкой, и разница в росте здесь ни при чём — портрет стоит низом на низу экрана, как все.",
+    "galina": {
+      "name": "Галина",
+      "image": "../levels/repkine/characters/sprites/portrait_galina.png",
+      "height": 560, "x": 20
+    }
+  },
+
+  "_items_comment": "Реестр предметов уровня. Отсюда инвентарь берёт имя, картинку и применение для того, что пришло не с земли, а из разговора: подобранное на карте описывает сама сцена, а подаренное Аркадием — описать больше негде.",
+  "items": {
+    "_говно_comment": "Обе кнопки в инвентаре у него серые: применения ещё нет, а выбросить нельзя — по описанию уровня он таскает его с собой, пока применение не появится по сюжету. Снять запрет — убрать keep.",
+    "говно_аркадия": {
+      "name": "Говно Аркадия",
+      "sprite": "../levels/repkine/scenes/scene6/layers/arkady_gift.png",
+      "keep": true
+    },
+
+    "_курсыр_comment": "Бургер, купленный в кафе для Аркадия. Приходит из разговора с кассиршей, поэтому описан здесь, а не в сцене. Применяется в одном-единственном месте — рядом с самим Аркадием на площадке перед кафе: `near` называет и локацию, и угол в ней, и пока игрок не подошёл, кнопка «Использовать» серая. Выбросить нельзя: без курсыра энергетик у Аркадия не взять.",
+    "курсыр": {
+      "name": "Курсыр для Аркадия",
+      "sprite": "../levels/repkine/scenes/scene7/layers/kursyr.png",
+      "keep": true,
+      "use": {
+        "near": {
+          "place": "cafe_front",
+          "zone": { "type": "rect", "x": 1080, "y": 315, "w": 200, "h": 125 }
+        },
+        "action": {
+          "type": "sequence",
+          "steps": [
+            {
+              "type": "bubble", "character": "arkady",
+              "text": "Спасибо, пухлый. На вот, держи.",
+              "at": { "x": 1205, "y": 300 }
+            },
+            { "type": "set", "set": { "flags": ["аркадий_накормлен"] } }
+          ]
+        }
+      }
+    }
+  },
+
+  "_scenes_comment": "Внутренность кафе — это три сцены подряд: разговор у кассы, кадр за столиком с автобусом за окном и проход через зал на улицу. Последний кадр возвращает не по порядку списка, а в названную локацию (`next`) — на площадку перед кафе, откуда игрок и зашёл.\n\nПоследние три сцены — дорога к остановке: две карты улицы и сама остановка, все типа `street`. Они связаны переходами, а не порядком списка, и порядок здесь нужен только отладочной ссылке `?scene=`.",
+  "scenes": [
+    "../levels/repkine/scenes/scene1/scene.json",
+    "../levels/repkine/scenes/scene2/scene.json",
+    "../levels/repkine/scenes/scene3/scene.json",
+    "../levels/repkine/scenes/scene4/scene.json",
+    "../levels/repkine/scenes/scene5/scene.json",
+    "../levels/repkine/scenes/scene6/scene.json",
+    "../levels/repkine/scenes/scene7/scene.json",
+    "../levels/repkine/scenes/scene7/scene_table.json",
+    "../levels/repkine/scenes/scene7/scene_hall.json",
+    "../levels/repkine/scenes/scene8/scene.json",
+    "../levels/repkine/scenes/scene9/scene.json",
+    "../levels/repkine/scenes/scene10/scene.json"
+  ]
+}

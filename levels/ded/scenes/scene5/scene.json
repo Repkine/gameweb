@@ -1,0 +1,16 @@
+{
+  "type": "camel_chase",
+  "id": "camel_escape",
+  "title": "Побег на верблюде по степи",
+  "layers": {
+    "bg": "../levels/ded/scenes/scene5/layers/steppe_bg.png",
+    "camel": "../levels/ded/scenes/scene5/layers/ded_camel.png",
+    "sheep": "../levels/ded/scenes/scene5/layers/hazard_sheep.png",
+    "tumbleweed": "../levels/ded/scenes/scene5/layers/hazard_tumbleweed.png",
+    "rock": "../levels/ded/scenes/scene3/layers/tile_rock.png",
+    "chaban": "../levels/ded/characters/sprites/chaban_sprite.png",
+    "chaser_uaz": "../levels/ded/scenes/scene5/layers/chaser_uaz.png",
+    "spit": "../levels/gumus/scenes/scene5/layers/smarcha_blob.png"
+  },
+  "distance": 1000
+}

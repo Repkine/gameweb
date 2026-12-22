@@ -1,0 +1,251 @@
+{
+  "type": "playable",
+  "id": "lake_forest",
+  "title": "Лесная поляна",
+  "map": "../levels/listr/scenes/scene4/map_night.png",
+  "collision": "../levels/forest-night/scenes/scene2/collision.json",
+  "spawn": {
+    "x": 150,
+    "y": 158
+  },
+  "spawns": {
+    "from_camp": {
+      "x": 150,
+      "y": 158
+    }
+  },
+  "playerHeight": 96,
+  "props": [
+    {
+      "anim": "swarm",
+      "x": 1030,
+      "y": 156,
+      "w": 270,
+      "h": 84,
+      "count": 38,
+      "if": {
+        "notFlags": [
+          "комары_разогнаны"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "берёзовые_дрова",
+      "name": "Берёзовые дрова",
+      "sprite": "../levels/listr/items/birch_wood.png",
+      "x": 640,
+      "y": 480,
+      "radius": 72,
+      "height": 42,
+      "hint": "F — взять берёзовые дрова"
+    },
+    {
+      "id": "энергетик_редбулл",
+      "name": "Red Bull",
+      "sprite": "../levels/listr/items/red_bull.png",
+      "x": 1140,
+      "y": 160,
+      "radius": 72,
+      "height": 42,
+      "keep": true,
+      "carry": true,
+      "if": {
+        "flags": [
+          "комары_разогнаны"
+        ]
+      },
+      "hint": "F — подобрать Red Bull"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "табличка ОЗЕРО",
+      "zone": {
+        "type": "rect",
+        "x": 500,
+        "y": 115,
+        "w": 140,
+        "h": 95
+      },
+      "hint": "F — прочитать табличку",
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "text": "Стрелка «← ОЗЕРО» показывает влево по дороге. А вниз по тропе как раз сухие берёзовые дрова."
+      }
+    },
+    {
+      "name": "рой комаров",
+      "zone": {
+        "type": "rect",
+        "x": 820,
+        "y": 100,
+        "w": 300,
+        "h": 114
+      },
+      "hint": "F — подойти к стене комаров",
+      "if": {
+        "notFlags": [
+          "комары_разогнаны",
+          "комары_смотрел"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "комары_смотрел"
+              ]
+            }
+          },
+          {
+            "type": "bubble",
+            "character": "cabj",
+            "text": "Тьфу, стена комаров — просто так не пролезть, заживо сожрут. За кустами вроде что-то блестит…"
+          }
+        ]
+      }
+    },
+    {
+      "name": "рой комаров повторно",
+      "zone": {
+        "type": "rect",
+        "x": 820,
+        "y": 100,
+        "w": 300,
+        "h": 114
+      },
+      "hint": "F — присмотреться к комарам",
+      "if": {
+        "flags": [
+          "комары_смотрел"
+        ],
+        "notFlags": [
+          "комары_разогнаны"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "gumus",
+        "text": "Тут только выкуривать… кто у нас главный по дыму?"
+      }
+    },
+    {
+      "name": "старый пенёк VHS",
+      "zone": {
+        "type": "rect",
+        "x": 550,
+        "y": 290,
+        "w": 170,
+        "h": 100
+      },
+      "hint": "F — осмотреть тропу",
+      "action": {
+        "type": "bubble",
+        "character": "gumus",
+        "text": "На пеньке нацарапано: «Не оставляй Саню в багажнике — 2017»."
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "комары у дороги",
+      "on": "smoke",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 90,
+        "w": 420,
+        "h": 135
+      },
+      "if": {
+        "notFlags": [
+          "комары_разогнаны"
+        ]
+      },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "комары_разогнаны"
+              ]
+            }
+          },
+          {
+            "type": "flash",
+            "text": "Дым разогнал комаров! В траве блестит Red Bull!"
+          },
+          {
+            "type": "bubble",
+            "character": "cabj",
+            "text": "Всё чисто — забирай банку у обочины!"
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "обратно к озеру",
+      "zone": {
+        "type": "rect",
+        "x": 40,
+        "y": 100,
+        "w": 72,
+        "h": 114
+      },
+      "to": "lake_camp",
+      "spawn": "from_forest"
+    }
+  ],
+  "light": {
+    "angle": -14,
+    "length": 0.48,
+    "alpha": 0.34
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x0e1628",
+      "alpha": 0.16,
+      "multiply": false
+    },
+    "fog": {
+      "y": 420,
+      "height": 300,
+      "color": "0x8ea6c8",
+      "alpha": 0.17,
+      "speed": 10
+    },
+    "glows": [
+      {
+        "x": 640,
+        "y": 140,
+        "w": 520,
+        "h": 280,
+        "color": "0x7aa4e8",
+        "alpha": 0.11
+      }
+    ],
+    "dust": {
+      "x": 80,
+      "y": 220,
+      "w": 1120,
+      "h": 420,
+      "color": "0xc4e2ff",
+      "alpha": 0.36,
+      "count": 26,
+      "frequency": 280
+    },
+    "vignette": 0.6,
+    "propTint": "0xaeb8cc"
+  }
+}

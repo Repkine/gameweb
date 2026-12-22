@@ -1,0 +1,158 @@
+{
+  "type": "playable",
+  "id": "entrance",
+  "title": "Тамбур в фольге",
+  "map": "../levels/gumus/scenes/scene1/map.png",
+  "collision": "../levels/gumus/scenes/scene1/collision.json",
+  "spawn": {
+    "x": 160,
+    "y": 540
+  },
+  "spawns": {
+    "from_corridor": {
+      "x": 990,
+      "y": 430,
+      "facing": "down"
+    }
+  },
+  "playerHeight": 144,
+  "atmosphere": {
+    "glows": [
+      {
+        "x": 990,
+        "y": 240,
+        "w": 220,
+        "h": 340,
+        "color": "0xff4433",
+        "alpha": 0.14
+      },
+      {
+        "x": 170,
+        "y": 330,
+        "w": 180,
+        "h": 180,
+        "color": "0xffb060",
+        "alpha": 0.1
+      }
+    ],
+    "vignette": 0.54,
+    "tintOverlay": {
+      "color": "0x120f16",
+      "alpha": 0.14,
+      "multiply": false
+    },
+    "propTint": "0xd6cfc8"
+  },
+  "intro": {
+    "title": {
+      "text": "Поздно вечером. Подъезд Гумуса",
+      "hold": 1500,
+      "fade": 1000
+    },
+    "letterbox": 76,
+    "walkIn": {
+      "from": "left",
+      "to": 160,
+      "speed": 120
+    },
+    "hold": 300,
+    "once": true
+  },
+  "triggers": [
+    {
+      "name": "реплика про фольгу",
+      "on": "enter",
+      "once": true,
+      "action": {
+        "type": "bubble",
+        "character": "repkine",
+        "text": "Во дела… Соседи Гумуса реально весь тамбур фольгой обклеили."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ключ_тамбура",
+      "name": "Ключ в фольге",
+      "sprite": "../levels/gumus/items/key_foil.png",
+      "x": 185,
+      "y": 372,
+      "hint": "F — подобрать ключ"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "осмотреть картину",
+      "zone": {
+        "type": "rect",
+        "x": 240,
+        "y": 345,
+        "w": 190,
+        "h": 65
+      },
+      "hint": "F — осмотреть картину",
+      "action": {
+        "type": "picture",
+        "image": "../levels/gumus/scenes/scene1/layers/painting_1.png"
+      }
+    },
+    {
+      "name": "прочитать щит СТИРКА",
+      "zone": {
+        "type": "rect",
+        "x": 640,
+        "y": 345,
+        "w": 190,
+        "h": 65
+      },
+      "hint": "F — прочитать записку",
+      "action": {
+        "type": "picture",
+        "image": "../levels/gumus/scenes/scene1/layers/foil_note.png"
+      }
+    },
+    {
+      "name": "заглянуть в замочную скважину",
+      "zone": {
+        "type": "rect",
+        "x": 920,
+        "y": 388,
+        "w": 140,
+        "h": 62
+      },
+      "hint": "F — заглянуть в щель двери",
+      "action": {
+        "type": "bubble",
+        "character": "repkine",
+        "text": "За дверью кромешная темень и кто-то дышит… Надо держать фонарик (Пробел), шкаф рядом (A/D), а у Кабжа есть дым (C -> E)."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "дверь в коридор",
+      "zone": {
+        "type": "rect",
+        "x": 920,
+        "y": 345,
+        "w": 140,
+        "h": 40
+      },
+      "to": "corridor",
+      "spawn": "from_entrance",
+      "if": {
+        "items": [
+          "ключ_тамбура"
+        ]
+      },
+      "blocked": {
+        "bubble": "Дверь заперта. Надо поискать ключ у лампады или почитать щит."
+      }
+    }
+  ],
+  "light": {
+    "angle": 8,
+    "length": 0.42,
+    "alpha": 0.3
+  }
+}

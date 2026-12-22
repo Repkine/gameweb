@@ -1,0 +1,256 @@
+{
+  "type": "playable",
+  "id": "theater",
+  "title": "Театр Магзи",
+  "map": "../levels/gumus/scenes/scene4/map.png",
+  "collision": "../levels/gumus/scenes/scene4/collision.json",
+  "spawn": {
+    "x": 135,
+    "y": 420
+  },
+  "spawns": {
+    "from_room": {
+      "x": 135,
+      "y": 420,
+      "facing": "side"
+    },
+    "after_boss": {
+      "x": 560,
+      "y": 540,
+      "facing": "side"
+    }
+  },
+  "playerHeight": 132,
+  "props": [
+    {
+      "image": "../levels/gumus/scenes/scene4/layers/magzi_altar.png",
+      "x": 560,
+      "y": 410,
+      "height": 180,
+      "width": 100,
+      "if": {
+        "notFlags": [
+          "чудовище_побеждено"
+        ]
+      }
+    }
+  ],
+  "light": {
+    "angle": 12,
+    "length": 0.45,
+    "alpha": 0.3
+  },
+  "atmosphere": {
+    "glows": [
+      {
+        "x": 560,
+        "y": 280,
+        "w": 520,
+        "h": 340,
+        "color": "0xffb46a",
+        "alpha": 0.12
+      },
+      {
+        "x": 985,
+        "y": 310,
+        "w": 360,
+        "h": 280,
+        "color": "0x8fc5ff",
+        "alpha": 0.14
+      }
+    ],
+    "vignette": 0.54,
+    "propTint": "0xe8dce0",
+    "tintOverlay": {
+      "color": "0x100c12",
+      "alpha": 0.12,
+      "multiply": false
+    },
+    "fog": {
+      "y": 460,
+      "height": 260,
+      "color": "0x9c8ea8",
+      "alpha": 0.12,
+      "speed": 10
+    }
+  },
+  "interactions": [
+    {
+      "name": "поговорить с Магзи",
+      "zone": {
+        "type": "rect",
+        "x": 470,
+        "y": 355,
+        "w": 180,
+        "h": 115
+      },
+      "hint": "F — поговорить с Магзи",
+      "if": {
+        "notFlags": [
+          "чудовище_побеждено"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/gumus/dialogs/magzi_gate.json",
+            "skin": "screen"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "Он окончательно слетел с катушек! Гумус, дави смарчу [E / ЛКМ], уклоняйся рывком [Пробел]!"
+          },
+          {
+            "type": "exit",
+            "to": "boss_theater"
+          }
+        ]
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "name": "смарча на алтарь Магзи",
+      "on": "smarcha",
+      "once": true,
+      "zone": {
+        "type": "rect",
+        "x": 430,
+        "y": 310,
+        "w": 260,
+        "h": 190
+      },
+      "if": {
+        "notFlags": [
+          "чудовище_побеждено"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "магзи_разозлился",
+                "босс_ослаблен"
+              ]
+            }
+          },
+          {
+            "type": "bubble",
+            "character": "magzi_g",
+            "at": {
+              "x": 560,
+              "y": 230
+            },
+            "text": "ФУ-У-У!! ТЫ ПЛЮНУЛ В МАЭСТРО?! ЧУДОВИЩЕ, НА СЦЕНУ!!"
+          },
+          {
+            "type": "exit",
+            "to": "boss_theater"
+          }
+        ]
+      }
+    },
+    {
+      "name": "выход закрыт Магзи",
+      "on": "zone",
+      "once": false,
+      "zone": {
+        "type": "rect",
+        "x": 890,
+        "y": 345,
+        "w": 180,
+        "h": 50
+      },
+      "if": {
+        "notFlags": [
+          "чудовище_побеждено"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "repkine",
+        "text": "Магзи перегородил выход! Поговори с ним — чувствую, миром он не отпустит…"
+      }
+    },
+    {
+      "name": "финал уровня Гумуса",
+      "on": "zone",
+      "once": true,
+      "zone": {
+        "type": "rect",
+        "x": 890,
+        "y": 345,
+        "w": 180,
+        "h": 50
+      },
+      "if": {
+        "flags": [
+          "магзи_пропустил"
+        ]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "bubble",
+            "character": "gumus",
+            "text": "Фух, морозный воздух… Погодите, я паяльник в комнате забыл выключить? Ладно, потом."
+          },
+          {
+            "type": "bubble",
+            "character": "cabj",
+            "text": "…"
+          },
+          {
+            "type": "set",
+            "set": {
+              "flags": [
+                "уровень_пройден"
+              ]
+            }
+          },
+          {
+            "type": "exit",
+            "to": ""
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "обратно в комнату Гумуса",
+      "zone": {
+        "type": "rect",
+        "x": 85,
+        "y": 345,
+        "w": 90,
+        "h": 40
+      },
+      "to": "gumus_room",
+      "spawn": "from_theater"
+    },
+    {
+      "name": "дверь на улицу",
+      "zone": {
+        "type": "rect",
+        "x": 890,
+        "y": 345,
+        "w": 180,
+        "h": 50
+      },
+      "to": "",
+      "if": {
+        "flags": [
+          "уровень_пройден"
+        ]
+      }
+    }
+  ]
+}

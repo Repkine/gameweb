@@ -1,0 +1,15 @@
+{
+  "type": "bomberman",
+  "id": "gold_trench",
+  "title": "Золотая траншея (Бомбермен)",
+  "layers": {
+    "floor": "../levels/ded/scenes/scene3/layers/tile_floor.png",
+    "pillar": "../levels/ded/scenes/scene3/layers/tile_pillar.png",
+    "bomb": "../levels/ded/scenes/scene3/layers/dynamite_bundle.png",
+    "boom": "../levels/ded/scenes/scene3/layers/explosion_burst.png",
+    "rock": "../levels/ded/scenes/scene3/layers/tile_rock.png",
+    "gold": "../levels/ded/scenes/scene3/layers/gold_nugget.png",
+    "chaban": "../levels/ded/characters/sprites/chaban_sprite.png",
+    "hot_cat": "../levels/ded/items/hot_cat.png"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "type": "playable",
+  "id": "village_yard",
+  "title": "Остановка в глуши",
+  "map": "../levels/listr/scenes/scene2/map.png",
+  "collision": "../levels/listr/scenes/scene2/collision.json",
+  "spawn": {
+    "x": 260,
+    "y": 545
+  },
+  "spawns": {
+    "from_lake": {
+      "x": 1120,
+      "y": 545
+    }
+  },
+  "playerHeight": 118,
+  "props": [
+    {
+      "image": "../levels/listr/scenes/scene2/chetyrka_empty.png",
+      "x": 850,
+      "y": 495,
+      "height": 96
+    }
+  ],
+  "actors": [
+    {
+      "character": "listr",
+      "action": "keys_twirl",
+      "x": 540,
+      "y": 475,
+      "if": {
+        "notFlags": [
+          "листр_проснулся"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "энергетик_драйв",
+      "name": "Drive Me",
+      "sprite": "../levels/listr/items/drive_me.png",
+      "x": 385,
+      "y": 470,
+      "radius": 68,
+      "height": 42,
+      "keep": true,
+      "carry": true,
+      "hint": "F — подобрать Drive Me"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "разговор с Листром",
+      "zone": {
+        "type": "rect",
+        "x": 455,
+        "y": 420,
+        "w": 170,
+        "h": 125
+      },
+      "hint": "F — поговорить с Листром",
+      "if": {
+        "notFlags": [
+          "листр_говорил"
+        ]
+      },
+      "action": {
+        "type": "dialog",
+        "dialog": "../levels/listr/dialogs/listr_yard.json",
+        "skin": "screen"
+      }
+    },
+    {
+      "name": "Листр готов",
+      "zone": {
+        "type": "rect",
+        "x": 455,
+        "y": 420,
+        "w": 170,
+        "h": 125
+      },
+      "hint": "F — перекинуться словом",
+      "if": {
+        "flags": [
+          "листр_говорил"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "listr",
+        "text": "Погнали на озеро — дорога справа!"
+      }
+    },
+    {
+      "name": "Четырка на обочине",
+      "zone": {
+        "type": "rect",
+        "x": 700,
+        "y": 425,
+        "w": 300,
+        "h": 120
+      },
+      "hint": "F — осмотреть Четырку",
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "text": "ВАЗ-2114 А 408 РМ 77. Никакого сабвуфера — зато в багажник кто-то вечно лезет, аккуратно сняв кроссовки: «Опаа, сидим, пердим»."
+      }
+    },
+    {
+      "name": "ещё рано на озеро",
+      "zone": {
+        "type": "rect",
+        "x": 1110,
+        "y": 420,
+        "w": 130,
+        "h": 265
+      },
+      "hint": "Сначала поговори с Листром (F у фонаря)",
+      "if": {
+        "notFlags": [
+          "листр_говорил"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "repkine",
+        "text": "Надо сначала с Никитой поздороваться — он у фонаря стоит."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "выезд к озеру",
+      "zone": {
+        "type": "rect",
+        "x": 1165,
+        "y": 420,
+        "w": 85,
+        "h": 265
+      },
+      "if": {
+        "flags": [
+          "листр_говорил"
+        ]
+      },
+      "to": "lake_camp",
+      "spawn": "from_yard"
+    }
+  ],
+  "light": {
+    "angle": 16,
+    "length": 0.46,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x10182b",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "fog": {
+      "y": 480,
+      "height": 250,
+      "color": "0x8fa2bf",
+      "alpha": 0.14,
+      "speed": 9
+    },
+    "glows": [
+      {
+        "x": 615,
+        "y": 295,
+        "w": 380,
+        "h": 340,
+        "color": "0xffb259",
+        "alpha": 0.16
+      },
+      {
+        "x": 745,
+        "y": 270,
+        "w": 220,
+        "h": 160,
+        "color": "0xffb86a",
+        "alpha": 0.1
+      }
+    ],
+    "dust": {
+      "x": 480,
+      "y": 190,
+      "w": 280,
+      "h": 260,
+      "color": "0xffd99c",
+      "alpha": 0.38,
+      "count": 22,
+      "frequency": 300
+    },
+    "vignette": 0.56,
+    "propTint": "0xc2cad8"
+  }
+}
