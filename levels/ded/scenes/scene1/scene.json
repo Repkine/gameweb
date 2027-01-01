@@ -1,0 +1,9 @@
+{
+  "type": "dialog",
+  "id": "steppe_intro",
+  "title": "Казахская степь — лагерь Деда",
+  "background": "../levels/ded/scenes/scene1/steppe_intro_bg.png",
+  "dialogs": [
+    "../levels/ded/dialogs/steppe_intro.json"
+  ]
+}

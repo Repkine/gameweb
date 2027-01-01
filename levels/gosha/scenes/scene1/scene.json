@@ -1,0 +1,214 @@
+{
+  "type": "playable",
+  "id": "lenta_hall",
+  "title": "Зал ночной Ленты",
+  "map": "../levels/gosha/scenes/scene1/map.png",
+  "collision": "../levels/gosha/scenes/scene1/collision.json",
+  "spawn": { "x": 640, "y": 545 },
+  "playerHeight": 124,
+  "light": { "angle": 10, "length": 0.42, "alpha": 0.30 },
+  "atmosphere": {
+    "tintOverlay": { "color": "0x0e121c", "alpha": 0.16, "multiply": false },
+    "glows": [
+      { "x": 1110, "y": 295, "w": 360, "h": 260, "color": "0x5ea6ff", "alpha": 0.16 },
+      { "x": 240, "y": 295, "w": 320, "h": 220, "color": "0xffb259", "alpha": 0.12 },
+      { "x": 575, "y": 270, "w": 280, "h": 180, "color": "0x80e0a0", "alpha": 0.11 },
+      { "x": 810, "y": 260, "w": 260, "h": 240, "color": "0x89b4ff", "alpha": 0.14 }
+    ],
+    "vignette": 0.54,
+    "propTint": "0xd0d4dc"
+  },
+  "props": [
+    {
+      "image": "../levels/gosha/scenes/scene1/layers/four_carts.png",
+      "x": 640, "y": 480, "height": 96
+    },
+    {
+      "image": "../levels/gosha/scenes/scene1/layers/fireworks_clerk.png",
+      "x": 1068, "y": 472, "height": 122
+    }
+  ],
+  "items": [
+    {
+      "id": "просроченный_майонез",
+      "name": "Майонез «Акция -90%»",
+      "sprite": "../levels/gosha/items/mayo_expired.png",
+      "x": 420, "y": 565, "radius": 68, "height": 42,
+      "keep": false,
+      "hint": "F — схватить майонез по акции"
+    },
+    {
+      "id": "золотая_ёлка_50к",
+      "name": "Пластиковая ёлка за 50 000₽",
+      "sprite": "../levels/gosha/items/fake_tree.png",
+      "x": 850, "y": 590, "radius": 68, "height": 46,
+      "keep": false,
+      "hint": "F — взять золотую ёлку"
+    },
+    {
+      "id": "мешок_угля",
+      "name": "Берёзовый уголь",
+      "sprite": "../levels/gosha/items/coal_bag.png",
+      "x": 245, "y": 385, "radius": 85, "height": 54,
+      "keep": true,
+      "if": { "flags": ["уголь_открыт"] },
+      "hint": "F — подобрать мешок угля (Гоша)"
+    },
+    {
+      "id": "мандарины_оливье",
+      "name": "Мандарины и Оливье",
+      "sprite": "../levels/gosha/items/mandarins_pack.png",
+      "x": 295, "y": 525, "radius": 85, "height": 48,
+      "keep": true,
+      "if": { "flags": ["мандарины_добыты"] },
+      "hint": "F — подобрать мандарины и Оливье (Гоша)"
+    },
+    {
+      "id": "энергетик_монстр_белый",
+      "name": "Monster Ultra",
+      "sprite": "../levels/gosha/items/monster_white.png",
+      "x": 1015, "y": 395, "radius": 85, "height": 46,
+      "keep": true,
+      "carry": true,
+      "if": { "flags": ["холодильник_открыт"] },
+      "hint": "F — подобрать Monster Ultra ⚡"
+    },
+    {
+      "id": "салют_новый_год",
+      "name": "Коробка салюта",
+      "sprite": "../levels/gosha/items/fireworks_box.png",
+      "x": 970, "y": 535, "radius": 85, "height": 54,
+      "keep": true,
+      "if": { "flags": ["салют_добыт"] },
+      "hint": "F — подобрать коробку салюта (Гоша)"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "вступление в зале",
+      "on": "enter",
+      "once": true,
+      "action": {
+        "type": "bubble",
+        "character": "gosha",
+        "lines": [
+          { "character": "repkine", "text": "Так, тут ВСЁ Иваново, у остальных руки на 3 вещи — всё валим к Гоше [C -> G, 20 слотов]." },
+          { "character": "gosha", "text": "Жмите [E] за меня. Достану пакет с пакетами, сетевой фильтр и карту Ленты 2014 года." },
+          { "character": "cabj", "text": "Деду уголь сверху слева, мне мандарины слева, Гумусу холодильник справа, Репкайну салюты снизу справа — газ." }
+        ]
+      }
+    },
+    {
+      "name": "шашка на паллету угля",
+      "on": "blast",
+      "zone": { "type": "rect", "x": 110, "y": 275, "w": 290, "h": 145 },
+      "if": { "notFlags": ["уголь_открыт"] },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          { "type": "set", "set": { "flags": ["уголь_открыт"] } },
+          { "type": "flash", "text": "БАБАХ! Паллета вскрыта — мешок угля выпал на пол! Подбери за Гошу [C]." },
+          { "type": "bubble", "character": "ded", "text": "Газ, вскрыли! Надо себя пересилить и не будить охрану. Уголь на полу — пусть Гоша пакует." }
+        ]
+      }
+    },
+    {
+      "name": "дым на бабок у мандаринов",
+      "on": "smoke",
+      "zone": { "type": "rect", "x": 20, "y": 380, "w": 320, "h": 260 },
+      "if": { "notFlags": ["мандарины_добыты"] },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          { "type": "set", "set": { "flags": ["мандарины_добыты"] } },
+          { "type": "flash", "text": "Дым разогнал очередь! Мандарины и Оливье на полу — подбери за Гошу [C]!" },
+          { "type": "bubble", "character": "cabj", "text": "Ну всё, вайбик чистоты, бабки ушли к крупам. Забирай мандарины за Гошу, Репкине." }
+        ]
+      }
+    },
+    {
+      "name": "смарча на замок холодильника",
+      "on": "smarcha",
+      "zone": { "type": "rect", "x": 900, "y": 275, "w": 340, "h": 160 },
+      "if": { "notFlags": ["холодильник_открыт"] },
+      "once": true,
+      "action": {
+        "type": "sequence",
+        "steps": [
+          { "type": "set", "set": { "flags": ["холодильник_открыт"] } },
+          { "type": "flash", "text": "Холодильник открыт — белый Monster Ultra выкатился на пол! Подбери его [F]." },
+          { "type": "bubble", "character": "gumus", "text": "Я пока думаю, как это объяснить охране… Зато я бронирую весь лёд и вон банка выкатилась." }
+        ]
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "name": "стеллаж угля",
+      "zone": { "type": "rect", "x": 110, "y": 275, "w": 290, "h": 145 },
+      "hint": "F — осмотреть завал угля",
+      "if": { "notFlags": ["уголь_открыт"] },
+      "action": { "type": "bubble", "character": "ded", "text": "Паллета жёстко перетянута. Тут нужна моя шашка [C -> Ded -> E], газ!" }
+    },
+    {
+      "name": "мандарины и оливье",
+      "zone": { "type": "rect", "x": 20, "y": 380, "w": 320, "h": 260 },
+      "hint": "F — осмотреть мандарины",
+      "if": { "notFlags": ["мандарины_добыты"] },
+      "action": { "type": "bubble", "character": "cabj", "text": "К мандаринам очередь баля. Надо дымом разогнать [C -> Cabj -> E]." }
+    },
+    {
+      "name": "холодильник с белым монстром",
+      "zone": { "type": "rect", "x": 900, "y": 275, "w": 340, "h": 160 },
+      "hint": "F — подёргать холодильник",
+      "if": { "notFlags": ["холодильник_открыт"] },
+      "action": { "type": "bubble", "character": "gumus", "text": "Дверца примёрзла, внутри белый Monster Ultra. Походу вопрос решается смарчой [C -> Gumus -> E]…" }
+    },
+    {
+      "name": "витрина салютов",
+      "zone": { "type": "rect", "x": 960, "y": 420, "w": 300, "h": 220 },
+      "hint": "F — попросить салюты у старшего кассира",
+      "if": { "notFlags": ["салют_добыт"] },
+      "action": { "type": "dialog", "dialog": "../levels/gosha/dialogs/fireworks_clerk.json", "skin": "screen" }
+    },
+    {
+      "name": "касса — убери хлам",
+      "zone": { "type": "rect", "x": 420, "y": 275, "w": 290, "h": 140 },
+      "hint": "F — пробить тележки на кассе",
+      "if": { "items": ["мешок_угля", "мандарины_оливье", "салют_новый_год", "пакет_с_пакетами", "карта_ленты_2014", "просроченный_майонез"] },
+      "action": { "type": "bubble", "character": "gosha", "text": "Стоп. В рюкзаке просроченный майонез. Открой [G] и выброси его, иначе на кассе завернут." }
+    },
+    {
+      "name": "касса — убери ёлку",
+      "zone": { "type": "rect", "x": 420, "y": 275, "w": 290, "h": 140 },
+      "hint": "F — пробить тележки на кассе",
+      "if": { "items": ["мешок_угля", "мандарины_оливье", "салют_новый_год", "пакет_с_пакетами", "карта_ленты_2014", "золотая_ёлка_50к"] },
+      "action": { "type": "bubble", "character": "gosha", "text": "Произошло недопонимание. Зачем нам пластиковая ёлка за 50 000₽? Открой [G] и выброси её." }
+    },
+    {
+      "name": "касса — готово к прорыву",
+      "zone": { "type": "rect", "x": 420, "y": 275, "w": 290, "h": 140 },
+      "hint": "F — ПРОБИТЬ ВСЁ И РВАНУТЬ К ВЫХОДУ!",
+      "if": {
+        "items": ["мешок_угля", "мандарины_оливье", "салют_новый_год", "пакет_с_пакетами", "карта_ленты_2014"],
+        "notItems": ["просроченный_майонез", "золотая_ёлка_50к"]
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          { "type": "set", "set": { "flags": ["касса_пройдена"] } },
+          { "type": "flash", "text": "Скидка -50%! Тележки сцеплены — ПОГНАЛИ ЧЕРЕЗ НОЧНОЙ ЗАЛ!" },
+          { "type": "exit", "to": "lenta_rush" }
+        ]
+      }
+    },
+    {
+      "name": "касса — не хватает товаров",
+      "zone": { "type": "rect", "x": 420, "y": 275, "w": 290, "h": 140 },
+      "hint": "F — пробить тележки на кассе",
+      "action": { "type": "bubble", "character": "gosha", "text": "Ещё не всё по списку. Нужно: уголь, мандарины с Оливье, салют и [E] за меня (пакет и карта)." }
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "type": "playable",
+  "id": "dacha_vhs",
+  "title": "Дача VHS (2017)",
+  "map": "../levels/secret_vhs/scenes/scene1/map.png",
+  "collision": "../levels/secret_vhs/scenes/scene1/collision.json",
+  "spawn": {
+    "x": 640,
+    "y": 635
+  },
+  "playerHeight": 132,
+  "hideActiveActor": true,
+  "allowVehicle": false,
+  "actors": [
+    {
+      "character": "repkine",
+      "action": "glasses_think",
+      "x": 730,
+      "y": 465
+    },
+    {
+      "character": "ded",
+      "action": "flask_sip",
+      "x": 380,
+      "y": 465
+    },
+    {
+      "character": "gosha",
+      "action": "backpack_dig",
+      "x": 260,
+      "y": 540
+    },
+    {
+      "character": "listr",
+      "action": "keys_twirl",
+      "x": 960,
+      "y": 530
+    },
+    {
+      "character": "gumus",
+      "action": "think_deep",
+      "x": 540,
+      "y": 455
+    },
+    {
+      "character": "cabj",
+      "action": "smoke_sit",
+      "x": 1080,
+      "y": 490
+    }
+  ],
+  "props": [
+    {
+      "image": "../levels/secret_vhs/scenes/scene1/layers/girl_emilia.png",
+      "x": 455,
+      "y": 515,
+      "height": 124
+    },
+    {
+      "image": "../levels/secret_vhs/scenes/scene1/layers/girl_kristina.png",
+      "x": 620,
+      "y": 510,
+      "height": 124
+    },
+    {
+      "image": "../levels/secret_vhs/scenes/scene1/layers/girl_anya.png",
+      "x": 790,
+      "y": 525,
+      "height": 124
+    },
+    {
+      "image": "../levels/secret_vhs/scenes/scene1/layers/girl_liza.png",
+      "x": 900,
+      "y": 545,
+      "height": 124
+    }
+  ],
+  "interactions": [
+    {
+      "name": "витрина энергонов",
+      "zone": {
+        "type": "rect",
+        "x": 540,
+        "y": 390,
+        "w": 200,
+        "h": 75
+      },
+      "hint": "F — осмотреть полку энергонов (кликни G → ⚡)",
+      "action": {
+        "type": "bubble",
+        "character": "gumus",
+        "text": "Открой G → ⚡, тут вся наша коллекция. Это один из вопросов — мы вообще хоть одну банку открыли?"
+      }
+    },
+    {
+      "name": "VHS-кассета 1",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (редкое трио)",
+      "if": {
+        "counters": {
+          "vhs_reel": 0
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/vhs_rare_trio.png"
+          },
+          {
+            "type": "bubble",
+            "character": "repkine",
+            "text": "«Ультра рарная туса Гоша Гриша Листр. Пиздец как такое вообще собралось»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VHS-кассета 2",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (на траве)",
+      "if": {
+        "counters": {
+          "vhs_reel": 1
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/vhs_grass_nap.png"
+          },
+          {
+            "type": "bubble",
+            "character": "ded",
+            "text": "«Бля вот он как спал на коврике мелкий так и спит. Снюсоед»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VHS-кассета 3",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (бармен)",
+      "if": {
+        "counters": {
+          "vhs_reel": 2
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/vhs_worst_bartender.png"
+          },
+          {
+            "type": "bubble",
+            "character": "gosha",
+            "text": "«Слава богу в этом году у нас другой бармен. Хуже этого пока не было»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "+1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VHS-кассета 4",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 390,
+        "w": 220,
+        "h": 80
+      },
+      "hint": "F — включить VHS (Магзи)",
+      "if": {
+        "counters": {
+          "vhs_reel": ">=3"
+        }
+      },
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/vhs_fireworks.png"
+          },
+          {
+            "type": "bubble",
+            "character": "ded",
+            "text": "«Вот это не салют, а кирдык! С Новым годом, пацаны!»"
+          },
+          {
+            "type": "set",
+            "set": {
+              "counters": {
+                "vhs_reel": "0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "тост у стола",
+      "zone": {
+        "type": "rect",
+        "x": 310,
+        "y": 405,
+        "w": 140,
+        "h": 110
+      },
+      "hint": "F — место у стола (тост за Сашу)",
+      "action": {
+        "type": "bubble",
+        "character": "ded",
+        "text": "Газ за нас и за Сашку! Как в Суздале — только теперь за столом. (Писк резиновой свиньи.)"
+      }
+    },
+    {
+      "name": "джеркбокс",
+      "zone": {
+        "type": "rect",
+        "x": 190,
+        "y": 470,
+        "w": 140,
+        "h": 110
+      },
+      "hint": "F — барсетка с пультом (джеркбокс)",
+      "action": {
+        "type": "bubble",
+        "character": "gosha",
+        "text": "Напоминаю: потом пойдём в джеркбокс. Пульт, HDMI и запасные батарейки уже со мной. Ок?"
+      }
+    },
+    {
+      "name": "ковёр",
+      "zone": {
+        "type": "rect",
+        "x": 520,
+        "y": 545,
+        "w": 240,
+        "h": 90
+      },
+      "hint": "F — осмотреть ковёр",
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "lines": [
+          {
+            "character": "ded",
+            "text": "Гриш, тут нет коврика."
+          },
+          {
+            "character": "gumus",
+            "text": "Это ковёр."
+          }
+        ]
+      }
+    },
+    {
+      "name": "перчатки у стены",
+      "zone": {
+        "type": "rect",
+        "x": 990,
+        "y": 405,
+        "w": 110,
+        "h": 95
+      },
+      "hint": "F — красные боксёрские перчатки",
+      "action": {
+        "type": "bubble",
+        "character": "cabj",
+        "text": "О, кто на армрестлинг? На меня пизди а Таню не трожь"
+      }
+    },
+    {
+      "name": "поговорить с Эмилией",
+      "zone": {
+        "type": "rect",
+        "x": 425,
+        "y": 465,
+        "w": 62,
+        "h": 72
+      },
+      "hint": "F — перекинуться словом с Эмилией",
+      "action": {
+        "type": "bubble",
+        "at": { "x": 455, "y": 390 },
+        "text": "Эмилия: «Ого, на даче даже связь ловит — 27 красных крестиков не зря ставил, Саня Кумысыч!»"
+      }
+    },
+    {
+      "name": "поговорить с Кристиной",
+      "zone": {
+        "type": "rect",
+        "x": 590,
+        "y": 460,
+        "w": 62,
+        "h": 72
+      },
+      "hint": "F — перекинуться словом с Кристиной",
+      "action": {
+        "type": "bubble",
+        "at": { "x": 620, "y": 385 },
+        "text": "Кристина: «Гриша опять забронировал весь лёд и ещё думает, во что играть… С Новым годом!»"
+      }
+    },
+    {
+      "name": "поговорить с Аней",
+      "zone": {
+        "type": "rect",
+        "x": 760,
+        "y": 475,
+        "w": 62,
+        "h": 72
+      },
+      "hint": "F — перекинуться словом с Аней",
+      "action": {
+        "type": "bubble",
+        "at": { "x": 790, "y": 400 },
+        "text": "Аня: «Наконец-то все доехали и без опозданий с ВБ! Погнали делать общую фотку!»"
+      }
+    },
+    {
+      "name": "поговорить с Лизой",
+      "zone": {
+        "type": "rect",
+        "x": 870,
+        "y": 495,
+        "w": 62,
+        "h": 72
+      },
+      "hint": "F — перекинуться словом с Лизой",
+      "action": {
+        "type": "bubble",
+        "at": { "x": 900, "y": 420 },
+        "text": "Лиза: «Ну что, полосатые Б-52 сегодня будут? Никит, только не усни до курантов!»"
+      }
+    },
+    {
+      "name": "общее фото",
+      "zone": {
+        "type": "rect",
+        "x": 90,
+        "y": 390,
+        "w": 170,
+        "h": 95
+      },
+      "hint": "F — сделать общую фотку ВСЕХ ДЕСЯТЕРЫХ!",
+      "action": {
+        "type": "sequence",
+        "steps": [
+          {
+            "type": "dialog",
+            "dialog": "../levels/secret_vhs/dialogs/group_photo.json",
+            "skin": "screen"
+          },
+          {
+            "type": "picture",
+            "image": "../levels/secret_vhs/scenes/scene1/layers/ny_postcard_all10.png"
+          },
+          {
+            "type": "flash",
+            "text": "ВСЕ ДЕСЯТЕРО! С Новым годом!"
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "дверь на крыльцо (в меню)",
+      "zone": {
+        "type": "rect",
+        "x": 1100,
+        "y": 390,
+        "w": 115,
+        "h": 85
+      },
+      "to": ""
+    }
+  ],
+  "light": {
+    "angle": 10,
+    "length": 0.44,
+    "alpha": 0.3
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x0e0c14",
+      "alpha": 0.14,
+      "multiply": false
+    },
+    "glows": [
+      {
+        "x": 195,
+        "y": 285,
+        "w": 300,
+        "h": 340,
+        "color": "0xffc06a",
+        "alpha": 0.15
+      },
+      {
+        "x": 830,
+        "y": 255,
+        "w": 300,
+        "h": 260,
+        "color": "0x5ea6ff",
+        "alpha": 0.16
+      },
+      {
+        "x": 1100,
+        "y": 310,
+        "w": 240,
+        "h": 320,
+        "color": "0x7aa4e0",
+        "alpha": 0.13
+      }
+    ],
+    "dust": {
+      "x": 120,
+      "y": 180,
+      "w": 1040,
+      "h": 420,
+      "color": "0xffe0ad",
+      "alpha": 0.28,
+      "count": 22,
+      "frequency": 340
+    },
+    "vignette": 0.52,
+    "propTint": "0xd8ccc0"
+  }
+}

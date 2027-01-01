@@ -1,0 +1,15 @@
+{
+  "type": "horror_fp",
+  "id": "corridor",
+  "title": "Тёмный коридор",
+  "steps": 9,
+  "layers": {
+    "corridor": "../levels/gumus/scenes/scene2/layers/fp_corridor_dark.png",
+    "door": "../levels/gumus/scenes/scene2/layers/fp_corridor_door.png",
+    "closet": "../levels/gumus/scenes/scene2/layers/fp_closet_overlay.png",
+    "monsterFar": "../levels/gumus/scenes/scene2/layers/fp_monster_far.png",
+    "monsterNear": "../levels/gumus/scenes/scene2/layers/fp_monster_near.png"
+  },
+  "exit": { "to": "gumus_room", "spawn": "default" },
+  "back": { "to": "entrance", "spawn": "from_corridor" }
+}

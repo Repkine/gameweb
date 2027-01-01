@@ -1,0 +1,9 @@
+{
+  "type": "dialog",
+  "id": "kuznetsova_intro",
+  "title": "Хата на Кузнецова",
+  "background": "../levels/listr/scenes/scene0/kuznetsova_flat.png",
+  "dialogs": [
+    "../levels/listr/dialogs/kuznetsova_intro.json"
+  ]
+}

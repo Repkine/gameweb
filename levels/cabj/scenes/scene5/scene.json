@@ -1,0 +1,104 @@
+{
+  "_comment": "Играбельная сцена: карта 3/4 сверху-сбоку, ходьба с коллизиями. Проходимые зоны — в collision.json рядом. Пути относительно game/.",
+  "type": "playable",
+  "id": "ildus_road",
+  "title": "Дорога Ильдуса",
+  "map": "../levels/cabj/scenes/scene5/map.png",
+  "collision": "../levels/cabj/scenes/scene5/collision.json",
+  "spawn": {
+    "x": 680,
+    "y": 600
+  },
+  "spawns": {
+    "from_crossroad": {
+      "x": 680,
+      "y": 600,
+      "facing": "up"
+    }
+  },
+  "items": [
+    {
+      "id": "отвёртка",
+      "name": "Отвёртка",
+      "sprite": "../levels/cabj/items/screwdriver.png",
+      "x": 780,
+      "y": 595,
+      "radius": 82,
+      "height": 48,
+      "hint": "F — подобрать отвёртку Ильдуса"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "синяя будка ориентир",
+      "on": "enter",
+      "once": true,
+      "if": {
+        "notItems": [
+          "отвёртка"
+        ],
+        "notFlags": [
+          "ильдус_получил_отвёртку"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "cabj_k",
+        "text": "О, синяя будка! Ильдус же говорил смотреть справа под ноги — глянь в траву!"
+      }
+    },
+    {
+      "name": "увидел блестящую отвёртку",
+      "on": "zone",
+      "once": true,
+      "zone": {
+        "type": "rect",
+        "x": 650,
+        "y": 490,
+        "w": 260,
+        "h": 190
+      },
+      "if": {
+        "notItems": [
+          "отвёртка"
+        ],
+        "notFlags": [
+          "ильдус_получил_отвёртку"
+        ]
+      },
+      "action": {
+        "type": "bubble",
+        "character": "player",
+        "text": "О, вон она блестит! Забираем и тащим Ильдусу на пруд."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "name": "нижний край — сразу в Старое Курьяново",
+      "zone": {
+        "type": "rect",
+        "x": 450,
+        "y": 660,
+        "w": 465,
+        "h": 42
+      },
+      "to": "old",
+      "spawn": "from_crossroad"
+    }
+  ],
+  "light": {
+    "angle": 14,
+    "length": 0.48,
+    "alpha": 0.32
+  },
+  "atmosphere": {
+    "tintOverlay": {
+      "color": "0x121620",
+      "alpha": 0.2,
+      "multiply": false
+    },
+    "vignette": 0.5,
+    "propTint": "0xc8ced8"
+  }
+}

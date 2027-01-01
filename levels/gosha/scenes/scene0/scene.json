@@ -1,0 +1,10 @@
+{
+  "type": "dialog",
+  "id": "lenta_intro",
+  "title": "Лента, 23:45",
+  "background": "../levels/gosha/teaser_lenta.png",
+  "abilityCharges": 1,
+  "dialogs": [
+    "../levels/gosha/dialogs/lenta_intro.json"
+  ]
+}

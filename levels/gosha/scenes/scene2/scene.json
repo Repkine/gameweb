@@ -1,0 +1,20 @@
+{
+  "type": "cart_rush",
+  "id": "lenta_rush",
+  "title": "Прорыв с 4 тележками",
+  "distance": 1200,
+  "layers": {
+    "aisleBg": "../levels/gosha/scenes/scene2/layers/lenta_aisle_bg.png",
+    "aisleSign": "../levels/gosha/scenes/scene2/layers/hanging_aisle_sign.png",
+    "floorTex": "../levels/gosha/scenes/scene2/layers/lenta_floor_tex.png",
+    "explosion": "../levels/ded/scenes/scene3/layers/explosion_burst.png",
+    "spit": "../levels/gumus/scenes/scene5/layers/smarcha_blob.png",
+    "wall": "../levels/gosha/scenes/scene2/layers/crate_wall.png",
+    "puddle": "../levels/gosha/scenes/scene2/layers/spill_puddle.png",
+    "cart": "../levels/gosha/scenes/scene1/layers/four_carts.png",
+    "babka": "../levels/gosha/scenes/scene2/layers/cart_babka.png",
+    "scrubber": "../levels/gosha/scenes/scene2/layers/floor_scrubber.png",
+    "red_devil": "../levels/gosha/items/red_devil.png",
+    "checkout_arch": "../levels/gosha/scenes/scene2/layers/checkout_arch.png"
+  }
+}

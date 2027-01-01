@@ -1,0 +1,10 @@
+{
+  "type": "dialog",
+  "id": "new_year_finale",
+  "title": "Новый год — все вместе!",
+  "background": "../levels/secret_vhs/scenes/scene1/layers/ny_postcard.png",
+  "abilityCharges": 0,
+  "dialogs": [
+    "../levels/gosha/dialogs/new_year_finale.json"
+  ]
+}

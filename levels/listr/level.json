@@ -1,0 +1,124 @@
+{
+  "_comment": "Четвёртый уровень по сюжету: поездка с Листром на ночное озеро на ВАЗ-2114. Диалоги ведут Кабж и Гумус, а Репкайн выходит слева, когда доступна МАШНА.",
+  "id": "listr",
+  "title": "Ночное озеро: Четырка Листра",
+  "author": "repkine",
+
+  "characters": [
+    "repkine",
+    "cabj",
+    "gumus",
+    { "id": "listr", "if": { "flags": ["листр_проснулся"] } }
+  ],
+
+  "player": {
+    "id": "repkine_g",
+    "name": "Репкайн",
+    "image": "../levels/gumus/characters/sprites/portrait_repkine_g.png",
+    "height": 495,
+    "x": 10,
+    "y": 15
+  },
+
+  "portraits": {
+    "listr": {
+      "name": "Листр (Никита)",
+      "image": "../levels/listr/characters/sprites/portrait_listr.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "listr_annoyed": {
+      "name": "Листр (Никита)",
+      "image": "../levels/listr/characters/sprites/portrait_listr_annoyed.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "repkine_smug": {
+      "name": "Репкайн",
+      "image": "../levels/gumus/characters/sprites/portrait_repkine_smug.png",
+      "height": 495,
+      "x": 10,
+      "y": 15
+    },
+    "listr_sleep": {
+      "name": "Листр (сонный в Четырке)",
+      "image": "../levels/listr/characters/sprites/portrait_listr_sleep.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "cabj_p": {
+      "name": "Кабж",
+      "image": "../levels/listr/characters/sprites/portrait_cabj.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "gumus_p": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_g.png",
+      "height": 515,
+      "x": 10,
+      "y": 10
+    },
+    "gumus_left": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_g.png",
+      "height": 515,
+      "x": 10,
+      "y": 10,
+      "flip": true
+    }
+  },
+
+  "dialogLists": {
+    "beg": "../levels/listr/dialogs/_beg_excuses.json"
+  },
+
+  "items": {
+    "берёзовые_дрова": {
+      "name": "Берёзовые дрова",
+      "sprite": "../levels/listr/items/birch_wood.png",
+      "keep": true,
+      "description": "Сухая охапка берёзовых поленьев из леса — как раз для костра у озера."
+    },
+    "горячий_доширак": {
+      "name": "Горячий Доширак",
+      "sprite": "../levels/listr/items/doshirak.png",
+      "keep": true,
+      "description": "Сытный куриный Доширак, заваренный на живом костре. Разбудит даже спящего Листра!"
+    },
+    "водоплавающий_гвоздь": {
+      "name": "Водоплавающий гвоздь",
+      "sprite": "../levels/listr/items/floating_nail.png",
+      "keep": true,
+      "carry": true,
+      "description": "Легенда Листра оказалась правдой: стальной гвоздь, который держится на воде. Геолог в Казахстане точно удивится!"
+    },
+    "энергетик_драйв": {
+      "name": "Drive Me",
+      "sprite": "../levels/listr/items/drive_me.png",
+      "keep": true,
+      "carry": true,
+      "description": "Ярко-зелёная банка 2010-х. Ускоряет откат нитро на трассе (энергон 1/2)."
+    },
+    "энергетик_редбулл": {
+      "name": "Red Bull",
+      "sprite": "../levels/listr/items/red_bull.png",
+      "keep": true,
+      "carry": true,
+      "description": "Сине-серебристая классика. Даёт +1 HP на трассе (энергон 2/2)."
+    }
+  },
+
+  "scenes": [
+    "../levels/listr/scenes/scene0/scene.json",
+    "../levels/listr/scenes/scene1/scene.json",
+    "../levels/listr/scenes/scene2/scene.json",
+    "../levels/listr/scenes/scene3/scene.json",
+    "../levels/listr/scenes/scene4/scene.json",
+    "../levels/listr/scenes/scene5/scene.json"
+  ]
+}

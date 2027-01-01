@@ -1,0 +1,151 @@
+{
+  "id": "gosha",
+  "title": "Закупка в Ленте (Гоша)",
+  "author": "repkine",
+  "preview": "../levels/gosha/teaser_lenta.png",
+  "characters": ["repkine", "cabj", "gumus", "listr", "ded", "gosha"],
+  "player": {
+    "id": "repkine",
+    "name": "Репкайн",
+    "image": "../levels/gumus/characters/sprites/portrait_repkine_g.png",
+    "height": 495,
+    "x": 10,
+    "y": 15
+  },
+  "portraits": {
+    "gosha": {
+      "name": "Гоша",
+      "image": "../levels/gosha/characters/sprites/portrait_gosha.png",
+      "height": 520,
+      "x": 10,
+      "y": 15
+    },
+    "gosha_panic": {
+      "name": "Гоша",
+      "image": "../levels/gosha/characters/sprites/portrait_gosha_panic.png",
+      "height": 520,
+      "x": 10,
+      "y": 15
+    },
+    "cashier_lenta": {
+      "name": "Старший кассир Ленты",
+      "image": "../levels/gosha/characters/sprites/portrait_cashier_lenta.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "repkine_g": {
+      "name": "Репкайн",
+      "image": "../levels/gumus/characters/sprites/portrait_repkine_g.png",
+      "height": 495,
+      "x": 10,
+      "y": 15
+    },
+    "repkine_smug": {
+      "name": "Репкайн",
+      "image": "../levels/gumus/characters/sprites/portrait_repkine_smug.png",
+      "height": 495,
+      "x": 10,
+      "y": 15
+    },
+    "cabj_p": {
+      "name": "Кабж",
+      "image": "../levels/listr/characters/sprites/portrait_cabj.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "gumus_g": {
+      "name": "Гумус",
+      "image": "../levels/gumus/characters/sprites/portrait_gumus_g.png",
+      "height": 515,
+      "x": 10,
+      "y": 10
+    },
+    "listr_p": {
+      "name": "Листр",
+      "image": "../levels/listr/characters/sprites/portrait_listr.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "ded_indy": {
+      "name": "Дед (Саня Кумысыч)",
+      "image": "../levels/ded/characters/sprites/portrait_ded_indy.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    },
+    "ded_smile": {
+      "name": "Дед (Саня Кумысыч)",
+      "image": "../levels/ded/characters/sprites/portrait_ded_smile.png",
+      "height": 530,
+      "x": 10,
+      "y": 15
+    }
+  },
+  "items": {
+    "мешок_угля": {
+      "name": "Берёзовый уголь",
+      "sprite": "../levels/gosha/items/coal_bag.png",
+      "keep": true,
+      "description": "Здоровенный мешок угля для новогоднего мангала. Обычным пацанам тяжело, Гоше — в карман."
+    },
+    "мандарины_оливье": {
+      "name": "Мандарины и Оливье",
+      "sprite": "../levels/gosha/items/mandarins_pack.png",
+      "keep": true,
+      "description": "Священный таз салата и сетка мандаринов. Отбито дымом Кабжа!"
+    },
+    "салют_новый_год": {
+      "name": "Коробка салюта",
+      "sprite": "../levels/gosha/items/fireworks_box.png",
+      "keep": true,
+      "description": "Батарея салютов на 49 залпов. Не забудь зажечь ровно в полночь!"
+    },
+    "пакет_с_пакетами": {
+      "name": "Пакет с пакетами",
+      "sprite": "../levels/gosha/items/packet_of_packets.png",
+      "keep": true,
+      "description": "Легендарная реликвия из недр рюкзака Гоши. Без неё касса Ленты не пропустит."
+    },
+    "карта_ленты_2014": {
+      "name": "Карта Ленты (2014)",
+      "sprite": "../levels/gosha/items/discount_card.png",
+      "keep": true,
+      "description": "Старая скидочная карта из самого глубокого кармана. Скидка -50% на весь стол!"
+    },
+    "просроченный_майонез": {
+      "name": "Майонез «Акция -90%»",
+      "sprite": "../levels/gosha/items/mayo_expired.png",
+      "keep": false,
+      "description": "Срок годности вышел при Медведеве. Хлам! Выброси в [G], иначе на кассе завернут."
+    },
+    "золотая_ёлка_50к": {
+      "name": "Пластиковая ёлка за 50 000₽",
+      "sprite": "../levels/gosha/items/fake_tree.png",
+      "keep": false,
+      "description": "Зачем она нам? У нас на даче живая! Выброси этот хлам в [G] до кассы!"
+    },
+    "энергетик_монстр_белый": {
+      "name": "Monster Ultra",
+      "sprite": "../levels/gosha/items/monster_white.png",
+      "keep": true,
+      "carry": true,
+      "description": "Белый Monster из ночного холодильника Ленты. +1 HP тележкам в прорыве (11/12)."
+    },
+    "энергетик_реддевил": {
+      "name": "Red Devil",
+      "sprite": "../levels/gosha/items/red_devil.png",
+      "keep": true,
+      "carry": true,
+      "description": "Красный Red Devil с акционной полки прорыва. Финальный 12/12 энергон коллекции!"
+    }
+  },
+  "scenes": [
+    "../levels/gosha/scenes/scene0/scene.json",
+    "../levels/gosha/scenes/scene1/scene.json",
+    "../levels/gosha/scenes/scene2/scene.json",
+    "../levels/gosha/scenes/scene3/scene.json"
+  ]
+}
